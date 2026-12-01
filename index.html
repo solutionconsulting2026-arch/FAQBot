@@ -3,203 +3,133 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Solution Consulting | FAQ Assistant</title>
+  <title>XYZ Bank</title>
+
+  <!-- Chat widget stylesheet -->
   <link rel="stylesheet" href="FAQBot.css">
+
   <style>
-    /* Host-page styles are scoped under .site so they do not touch the chat widget. */
-    :root {
-      --ink: #14213d;
-      --muted: #5b6475;
-      --line: #e3e7ee;
-      --bg: #f6f8fb;
-      --card: #ffffff;
-      --accent: #f5a623;
-      --navy: #0f1e3c;
-    }
-    html, body { margin: 0; background: var(--bg); }
-    .site, .site * { box-sizing: border-box; }
-    .site { font-family: Poppins, "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--ink); line-height: 1.6; }
-    .site a { color: inherit; text-decoration: none; }
-    .site .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    /* Demo page styles, scoped under .xyz so they do not affect the chat widget. */
+    html, body { margin: 0; background: #fff; }
+    .xyz, .xyz * { box-sizing: border-box; }
+    .xyz { font-family: "Segoe UI", Poppins, system-ui, -apple-system, sans-serif; color: #1b2430; }
+    .xyz a { color: inherit; text-decoration: none; }
 
     /* Header */
-    .site header { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
-    .site .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-    .site .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 18px; letter-spacing: .2px; }
-    .site .brand .mark { width: 32px; height: 32px; border-radius: 8px; background: var(--navy); display: grid; place-items: center; }
-    .site .brand .mark span { width: 12px; height: 12px; border-radius: 3px; background: var(--accent); }
-    .site nav ul { display: flex; gap: 32px; list-style: none; margin: 0; padding: 0; font-size: 14px; color: var(--muted); }
-    .site nav a:hover { color: var(--ink); }
+    .xyz .top { padding: 24px 140px 24px; background: #fff; }
+    .xyz .bar { display: flex; align-items: center; justify-content: space-between; background: #fff; border-radius: 10px;
+                box-shadow: 0 2px 10px rgba(0,0,0,.15); padding: 0 26px; height: 64px; }
+    .xyz .logo { font-size: 30px; font-weight: 700; color: #1e88e5; }
+    .xyz .menu { display: flex; gap: 44px; font-size: 21px; font-weight: 500; }
+    .xyz .menu a:hover { color: #1e88e5; }
+    .xyz .pill { background: #7cc142; color: #fff; font-weight: 600; font-size: 20px; padding: 16px 34px; border-radius: 40px;
+                 border: 0; cursor: pointer; font-family: inherit; }
+    .xyz .pill:hover { background: #6cb033; }
 
     /* Hero */
-    .site .hero { background: linear-gradient(135deg, var(--navy) 0%, #1d3461 100%); color: #fff; padding: 96px 0 104px; }
-    .site .eyebrow { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
-    .site .hero h1 { font-size: clamp(32px, 5vw, 50px); line-height: 1.15; margin: 0 0 20px; font-weight: 600; max-width: 720px; }
-    .site .hero p { font-size: 18px; color: #c9d3e6; max-width: 620px; margin: 0 0 36px; }
-    .site .btn { display: inline-block; padding: 13px 26px; border-radius: 6px; font-weight: 600; font-size: 15px; border: 0; cursor: pointer; font-family: inherit; }
-    .site .btn-primary { background: var(--accent); color: var(--navy); }
-    .site .btn-ghost { border: 1px solid rgba(255,255,255,.35); color: #fff; margin-left: 12px; }
-    .site .stats { display: flex; gap: 56px; margin-top: 64px; flex-wrap: wrap; }
-    .site .stats b { display: block; font-size: 30px; font-weight: 600; color: #fff; }
-    .site .stats span { font-size: 13px; color: #9fb0cf; }
+    .xyz .hero { background: #2f9bf0; padding: 40px 140px 80px; }
+    .xyz .panel { border: 1px solid rgba(255,255,255,.35); border-radius: 12px; background: rgba(255,255,255,.06);
+                  padding: 48px 26px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 60px; color: #fff; }
+    .xyz h1 { font-size: 64px; line-height: 1.17; margin: 0 0 32px; font-weight: 800; letter-spacing: -.5px; }
+    .xyz .lead { font-size: 25px; margin: 0 0 44px; line-height: 1.4; color: #eef6ff; }
+    .xyz .rate { border: 1px solid rgba(255,255,255,.35); border-radius: 20px; background: rgba(255,255,255,.12);
+                 text-align: center; padding: 52px 24px 40px; }
+    .xyz .rate b { display: block; font-size: 54px; color: #8bc34a; font-weight: 800; }
+    .xyz .rate p { font-size: 22px; margin: 18px 0 26px; }
+    .xyz .rate .pill { font-size: 21px; }
 
-    /* Sections */
-    .site section.block { padding: 88px 0; }
-    .site .head { max-width: 640px; margin-bottom: 48px; }
-    .site .head h2 { font-size: 32px; margin: 0 0 12px; font-weight: 600; }
-    .site .head p { color: var(--muted); margin: 0; font-size: 16px; }
-    .site .grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-    .site .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 28px; }
-    .site .card .ico { width: 44px; height: 44px; border-radius: 10px; background: #fff4e0; display: grid; place-items: center; margin-bottom: 18px; }
-    .site .card .ico svg { width: 22px; height: 22px; stroke: #c27d0e; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .site .card h3 { font-size: 17px; margin: 0 0 8px; font-weight: 600; }
-    .site .card p { font-size: 14px; color: var(--muted); margin: 0; }
+    /* Online banking card */
+    .xyz .login { align-self: end; border: 1px solid rgba(255,255,255,.35); border-radius: 22px; background: rgba(255,255,255,.1);
+                  padding: 40px 42px; }
+    .xyz .login h2 { text-align: center; font-size: 32px; margin: 0 0 30px; font-weight: 800; }
+    .xyz .login input { width: 100%; border: 0; border-radius: 10px; background: #eaf2fd; padding: 22px 20px; font-size: 18px;
+                        margin-bottom: 22px; font-family: inherit; color: #1b2430; }
+    .xyz .login button { width: 100%; border: 0; border-radius: 10px; background: #1976d2; color: #fff; font-weight: 600;
+                         font-size: 21px; padding: 22px; cursor: pointer; font-family: inherit; }
+    .xyz .login .links { display: flex; justify-content: space-between; margin-top: 26px; font-size: 18px; color: #e3f0ff; }
 
-    .site .alt { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .site .steps { counter-reset: s; }
-    .site .step { position: relative; padding-top: 52px; }
-    .site .step::before { counter-increment: s; content: "0" counter(s); position: absolute; top: 0; left: 0; font-size: 28px; font-weight: 600; color: var(--accent); }
-    .site .step h3 { font-size: 17px; margin: 0 0 8px; font-weight: 600; }
-    .site .step p { font-size: 14px; color: var(--muted); margin: 0; }
+    /* Products */
+    .xyz .section { padding: 72px 140px; }
+    .xyz .section h3 { font-size: 34px; margin: 0 0 32px; font-weight: 800; }
+    .xyz .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .xyz .card { border-radius: 14px; padding: 28px; background: #f3f8fe; border: 1px solid #dbe8f7; }
+    .xyz .card h4 { margin: 0 0 10px; font-size: 20px; color: #1e88e5; }
+    .xyz .card p { margin: 0; color: #4a5566; font-size: 15px; line-height: 1.6; }
 
-    .site .topics { display: flex; flex-wrap: wrap; gap: 12px; }
-    .site .topics span { background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 9px 18px; font-size: 14px; color: var(--ink); }
+    .xyz footer { background: #0e2a47; color: #b8c7da; padding: 30px 140px; font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 
-    .site .cta { background: var(--navy); color: #fff; border-radius: 14px; padding: 56px; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
-    .site .cta h2 { margin: 0 0 8px; font-size: 26px; font-weight: 600; }
-    .site .cta p { margin: 0; color: #c9d3e6; }
-
-    .site footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: 13px; color: var(--muted); background: #fff; }
-    .site footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-
-    @media (max-width: 760px) {
-      .site nav ul { display: none; }
-      .site .hero { padding: 64px 0 72px; }
-      .site .btn-ghost { margin: 12px 0 0; }
-      .site section.block { padding: 64px 0; }
-      .site .cta { padding: 36px 24px; }
-      .site .wrap { padding: 0 16px; }
+    @media (max-width: 1200px) {
+      .xyz .top, .xyz .hero, .xyz .section, .xyz footer { padding-left: 32px; padding-right: 32px; }
+      .xyz .cards { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .xyz .menu { display: none; }
+      .xyz .panel { grid-template-columns: 1fr; }
+      .xyz h1 { font-size: 40px; }
+      .xyz .lead { font-size: 19px; }
+      .xyz .top, .xyz .hero, .xyz .section, .xyz footer { padding-left: 16px; padding-right: 16px; }
+      .xyz .cards { grid-template-columns: 1fr; }
+      .xyz .pill { font-size: 16px; padding: 12px 20px; }
     }
   </style>
 </head>
 <body>
-  <div class="site">
-    <header>
-      <div class="wrap nav">
-        <a class="brand" href="#"><span class="mark"><span></span></span>Solution Consulting</a>
-        <nav>
-          <ul>
-            <li><a href="#capabilities">Capabilities</a></li>
-            <li><a href="#how">How it works</a></li>
-            <li><a href="#topics">Topics</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
+  <div class="xyz">
+    <div class="top">
+      <div class="bar">
+        <a class="logo" href="#">XYZ Bank</a>
+        <nav class="menu">
+          <a href="#">Bank</a>
+          <a href="#">Borrow</a>
+          <a href="#">Invest</a>
+          <a href="#">Protect</a>
+          <a href="#">About</a>
         </nav>
+        <button class="pill" type="button">Become a Member</button>
       </div>
-    </header>
+    </div>
 
     <section class="hero">
-      <div class="wrap">
-        <span class="eyebrow">Presales FAQ Assistant</span>
-        <h1>Instant, accurate answers for every presales conversation</h1>
-        <p>A conversational assistant that resolves product, compliance and solution questions in seconds, so teams spend less time searching and more time winning.</p>
-        <a class="btn btn-primary" href="#topics">Explore topics</a>
-        <a class="btn btn-ghost" href="#how">How it works</a>
-        <div class="stats">
-          <div><b>24/7</b><span>Always-on availability</span></div>
-          <div><b>&lt; 5 sec</b><span>Typical response time</span></div>
-          <div><b>1 source</b><span>Curated knowledge base</span></div>
+      <div class="panel">
+        <div>
+          <h1>Sit back, relax and earn a higher rate</h1>
+          <p class="lead">Experience modern banking with premium rates and unmatched security</p>
+          <div class="rate">
+            <b>5.35% APY</b>
+            <p>Lock in with an 18-month jumbo certificate</p>
+            <button class="pill" type="button">Learn More</button>
+          </div>
         </div>
+        <form class="login" onsubmit="return false">
+          <h2>Online Banking</h2>
+          <input type="email" placeholder="Email address" autocomplete="off">
+          <input type="password" placeholder="Password" autocomplete="off">
+          <button type="submit">Secure Login</button>
+          <div class="links"><span>Set up in 1 Minute</span><span>Security Center</span></div>
+        </form>
       </div>
     </section>
 
-    <section class="block" id="capabilities">
-      <div class="wrap">
-        <div class="head">
-          <h2>Capabilities</h2>
-          <p>Designed for solution consultants, bid teams and client-facing staff.</p>
-        </div>
-        <div class="grid">
-          <div class="card">
-            <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
-            <h3>Conversational answers</h3>
-            <p>Ask in plain language and receive concise, context-aware responses.</p>
-          </div>
-          <div class="card">
-            <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-            <h3>Compliance ready</h3>
-            <p>Consistent, approved positions for RFP and requirement responses.</p>
-          </div>
-          <div class="card">
-            <div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
-            <h3>Guided discovery</h3>
-            <p>Topic menus and suggestions help users find answers quickly.</p>
-          </div>
-          <div class="card">
-            <div class="ico"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div>
-            <h3>Agent hand-off</h3>
-            <p>Escalate seamlessly to a specialist when a question needs a human.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="block alt" id="how">
-      <div class="wrap">
-        <div class="head">
-          <h2>How it works</h2>
-          <p>Three steps from question to answer.</p>
-        </div>
-        <div class="grid steps">
-          <div class="step"><h3>Open the assistant</h3><p>Click the chat icon at the bottom-right corner of the page.</p></div>
-          <div class="step"><h3>Ask your question</h3><p>Type freely or pick a topic to narrow the context.</p></div>
-          <div class="step"><h3>Get the answer</h3><p>Receive a response instantly, or connect with an expert.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" id="topics">
-      <div class="wrap">
-        <div class="head">
-          <h2>Popular topics</h2>
-          <p>Common areas the assistant covers.</p>
-        </div>
-        <div class="topics">
-          <span>Product capabilities</span>
-          <span>Deployment &amp; hosting</span>
-          <span>Security &amp; compliance</span>
-          <span>Integrations &amp; APIs</span>
-          <span>Licensing &amp; commercials</span>
-          <span>Implementation approach</span>
-          <span>Support &amp; SLAs</span>
-          <span>Data migration</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" id="contact" style="padding-top:0">
-      <div class="wrap">
-        <div class="cta">
-          <div>
-            <h2>Have a question right now?</h2>
-            <p>Use the assistant in the bottom-right corner to get started.</p>
-          </div>
-        </div>
+    <section class="section">
+      <h3>Banking made simple</h3>
+      <div class="cards">
+        <div class="card"><h4>Savings</h4><p>High-yield accounts and certificates that help your money grow.</p></div>
+        <div class="card"><h4>Loans</h4><p>Personal, home and auto loans with competitive rates.</p></div>
+        <div class="card"><h4>Cards</h4><p>Credit and debit cards with rewards and real-time controls.</p></div>
+        <div class="card"><h4>Support</h4><p>Get instant help 24/7 from our chat assistant.</p></div>
       </div>
     </section>
 
     <footer>
-      <div class="wrap">
-        <span>&copy; 2026 Solution Consulting</span>
-        <span>FAQ Assistant</span>
-      </div>
+      <span>&copy; 2026 XYZ Bank. Demo website.</span>
+      <span>Privacy &middot; Terms &middot; Accessibility</span>
     </footer>
   </div>
 
-  <!-- Mount point required by FAQBot.js -->
+  <!-- Chat widget mounts here -->
   <div id="chatwidget"></div>
 
-  <!-- FAQBot.js sets window.BN_DS = '{}' (a string) but later writes properties onto it; coerce it to an object. -->
+  <!-- FAQBot.js sets window.BN_DS = '{}' (a string) but later writes properties onto it; keep it an object. -->
   <script>
     (function () {
       var ds = {};
@@ -214,18 +144,16 @@
     })();
   </script>
 
-  <!-- FAQBot.js expects React 19 and ReactDOM as globals; React 19 ships no UMD build, so expose ESM builds on window, then load the bundle. -->
+  <!-- React 19 + ReactDOM, required by FAQBot.js as globals (runs before the deferred widget script) -->
   <script type="module">
     import * as React from "https://cdn.jsdelivr.net/npm/react@19.2.4/+esm";
     import * as ReactDOM from "https://cdn.jsdelivr.net/npm/react-dom@19.2.4/+esm";
     import * as ReactDOMClient from "https://cdn.jsdelivr.net/npm/react-dom@19.2.4/client/+esm";
-
     window.React = React;
     window.ReactDOM = { ...ReactDOM, ...ReactDOMClient };
-
-    const s = document.createElement("script");
-    s.src = "FAQBot.js";
-    document.body.appendChild(s);
   </script>
+
+  <!-- Chat widget script -->
+  <script src="FAQBot.js" defer></script>
 </body>
 </html>
