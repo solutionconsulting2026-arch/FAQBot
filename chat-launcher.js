@@ -5,6 +5,7 @@
  *   <script src="chat-launcher.js" data-bot-script="FAQBot.js" data-open="click"></script>
  *
  *   data-bot-script  Bot bundle to load (default "FAQBot.js").
+ *   data-react-src   Local React 19 bundle (default "assets/vendor/react-19.2.4.min.js"; jsDelivr is the fallback).
  *   data-open        "click" (default): bot loads, calls its API and opens when the chat icon is clicked.
  *                    "auto": bot loads and opens on page load.
  *
@@ -16,6 +17,7 @@
   var OPEN_MODE = (me && me.getAttribute("data-open")) || "click";
   var REACT_CDN = "https://cdn.jsdelivr.net/npm/";
   var REACT_VERSION = "19.2.4";
+  var REACT_LOCAL = (me && me.getAttribute("data-react-src")) || "assets/vendor/react-19.2.4.min.js";
 
   // ---- Fixes for values the bot bundle sets at the top of the file ----
 
@@ -64,8 +66,27 @@
   // The bot hides its icon (class "dn") once the chat window is open.
   function isOpen() { return !!widget.querySelector(".dn") || (widget.children.length > 0 && !widget.querySelector(".chatIcon")); }
 
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+
+  function hasReact() { return !!(window.React && window.ReactDOM && window.ReactDOM.createRoot); }
+
+  // React 19 globals: local copy first (works offline / behind firewalls), jsDelivr as fallback.
   function loadReact() {
-    if (window.React && window.ReactDOM && window.ReactDOM.createRoot) return Promise.resolve();
+    if (hasReact()) return Promise.resolve();
+    return loadScript(REACT_LOCAL).then(function () {
+      if (!hasReact()) throw new Error("local React missing");
+    }).catch(loadReactFromCdn);
+  }
+
+  function loadReactFromCdn() {
     return Promise.all([
       import(REACT_CDN + "react@" + REACT_VERSION + "/+esm"),
       import(REACT_CDN + "react-dom@" + REACT_VERSION + "/+esm"),

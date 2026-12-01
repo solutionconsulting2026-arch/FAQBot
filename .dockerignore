@@ -1,0 +1,8 @@
+# Not needed in the build context
+.git
+.gitignore
+README.md
+azure-pipelines.yml
+node_modules
+*.log
+.DS_Store

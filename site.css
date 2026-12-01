@@ -1,4 +1,11 @@
 /* XYZ Bank demo website styles (scoped under .xyz so they never affect the chat bot) */
+
+/* Self-hosted font: Plus Jakarta Sans (SIL Open Font License, see assets/fonts) */
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url(assets/fonts/plus-jakarta-sans-400.woff2) format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url(assets/fonts/plus-jakarta-sans-500.woff2) format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url(assets/fonts/plus-jakarta-sans-600.woff2) format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url(assets/fonts/plus-jakarta-sans-700.woff2) format("woff2"); }
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 800; font-display: swap; src: url(assets/fonts/plus-jakarta-sans-800.woff2) format("woff2"); }
 :root {
   --blue: #0b5cff; --blue-600: #0848c9; --blue-50: #eef4ff; --navy: #071230; --navy-2: #0d1f4d;
   --ink: #101828; --muted: #5d6b82; --line: #e6ebf3; --bg: #f6f8fc; --green: #12b76a; --amber: #f5a623;

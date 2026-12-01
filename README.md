@@ -6,6 +6,9 @@
 | `site.css` | Website styles (scoped under `.xyz`). |
 | `FAQBot.js`, `FAQBot.css` | Chat bot bundle and styles. |
 | `chat-launcher.js`, `chat-launcher.css` | Loads the bot, chat icon, floating chat window, fixes for `'NA'` config values. |
+| `assets/vendor/react-19.2.4.min.js` | React 19 as globals (required by `FAQBot.js`); jsDelivr is only a fallback. |
+| `assets/fonts/`, `web-fonts/poppins/` | Self-hosted fonts for the site and the bot. |
+| `Dockerfile`, `nginx/default.conf.template`, `.dockerignore` | Container image (nginx, non-root, port 8080). |
 
 ## Adding the bot to a page
 
@@ -21,9 +24,30 @@
 - `data-open="auto"`: the bot loads and opens on page load.
 - Any element with `data-open-chat` (for example a "Chat with us" button) also opens the chat.
 
-`FAQBot.js` expects React 19 as a global; `chat-launcher.js` loads it from jsDelivr before the bot.
+`FAQBot.js` expects React 19 as a global; `chat-launcher.js` loads `assets/vendor/react-19.2.4.min.js`
+before the bot (jsDelivr only if the local file is missing).
 
-## Hosting
+## Docker
+
+```bash
+docker build -t xyzbank-faqbot .
+docker run -p 8080:8080 xyzbank-faqbot
+```
+
+Open http://localhost:8080. The container listens on `$PORT` (default 8080, as Cloud Run expects),
+runs as a non-root user and has a health check at `/healthz`.
+
+In an Azure Pipeline, point the Docker task at this folder, for example:
+
+```yaml
+- task: Docker@2
+  inputs:
+    command: buildAndPush
+    Dockerfile: DigitalLead/Dockerfile
+    buildContext: DigitalLead
+```
+
+## Hosting without Docker
 
 Copy all files into one folder on the server. The bot API (`window.BotNextApi` in `FAQBot.js`)
 must allow requests from the site's domain (CORS), otherwise the chat window will not open.
