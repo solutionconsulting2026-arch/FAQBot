@@ -1,0 +1,55 @@
+/*
+ * Chat launcher + chat window layout for FAQBot / BotNext.
+ * Load AFTER the bot stylesheet (FAQBot.css / BotNext.css).
+ */
+
+/* Chat window: floating panel bottom-right (full screen on phones) */
+#chatwidget {
+  position: fixed !important; right: 0; bottom: 0; z-index: 2147482000;
+  height: auto !important; padding: 1rem !important; display: flex !important;
+  justify-content: flex-end; align-items: flex-end; pointer-events: none;
+}
+#chatwidget > * { pointer-events: auto; }
+#chatwidget .chatContainer {
+  width: 360px !important; max-width: calc(100vw - 2rem) !important;
+  height: min(640px, calc(100vh - 7rem)) !important;
+  border-radius: 20px !important; box-shadow: 0 24px 60px -12px rgba(16,24,40,.35) !important;
+}
+#chatwidget .chat-wrapper { width: 100%; height: 100% !important; max-height: 100% !important; }
+#chatwidget .chat-body { flex: 1 1 auto; min-height: 0; height: auto !important; }
+#chatwidget .chat-header, #chatwidget .chat-footer { flex: none; }
+@media (max-width: 640px) {
+  #chatwidget { padding: 0 !important; }
+  #chatwidget .chatContainer { width: 100vw !important; max-width: 100vw !important; height: 100vh !important; height: 100dvh !important; border-radius: 0 !important; }
+}
+
+/* Launcher: fixed bottom-right, always visible (ours before load, the bot's own icon after) */
+.bot-launcher, #chatwidget .chatIcon {
+  position: fixed !important; right: 20px !important; bottom: 20px !important; z-index: 2147483000 !important;
+  width: 60px !important; height: 60px !important; min-width: 60px !important; border-radius: 50% !important; border: 0 !important;
+  background: #0b5cff !important; box-shadow: 0 10px 28px -6px rgba(11,92,255,.6) !important;
+  display: flex !important; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+  transition: transform .2s;
+}
+#chatwidget .chatIcon.dn { display: none !important; }
+.bot-launcher:hover, #chatwidget .chatIcon:hover { transform: scale(1.06); }
+.bot-launcher svg { width: 28px; height: 28px; }
+#chatwidget .chat-icon-size { min-width: 28px !important; max-width: 28px !important; height: 28px; display: flex; }
+#chatwidget .chat-icon-size img { width: 28px; height: 28px; }
+.bot-launcher[hidden] { display: none !important; }
+
+/* Spinner ring while the bot is connecting */
+.bot-launcher.loading::after, #chatwidget.pending .chatIcon::after {
+  content: ""; position: absolute; inset: -5px; border-radius: 50%;
+  border: 3px solid rgba(11,92,255,.2); border-top-color: #0b5cff; animation: botspin .8s linear infinite;
+}
+@keyframes botspin { to { transform: rotate(360deg); } }
+
+/* Error message */
+.bot-toast {
+  position: fixed; right: 20px; bottom: 92px; z-index: 2147483000; max-width: 280px;
+  background: #101828; color: #fff; font: 500 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding: 12px 16px; border-radius: 12px; box-shadow: 0 12px 32px -8px rgba(16,24,40,.4);
+  opacity: 0; transform: translateY(8px); transition: .25s; pointer-events: none;
+}
+.bot-toast.show { opacity: 1; transform: none; }
