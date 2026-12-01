@@ -7,7 +7,7 @@ window.IsInternalAgent = 'False'
 window.OwnerId = '140'
 window.BotId = 'b4681ba3-5309-4f06-8302-e83b399b8890'
 window.BN_DS = '{}'
-window.DomainName = 'https://presales.businessbywire.com'
+window.DomainName = 'https://presales.businessbywire.com';
   ((e, t) => {
     "object" == typeof exports && "undefined" != typeof module ? module.exports = t() : "function" == typeof define && define.amd ? define(t) : e.moment = t()
   })(this, function() {
@@ -72424,30 +72424,14 @@ opacity: 1;
           },
           f = i.A.div`
   position: absolute;
-  ${({selectBounds:e,dropdownGap:t,dropdownPosition:r})=>"top"===r?`
-        bottom: $ {
-          e.height + t
-        }
-        px`:`
-        top: $ {
-          e.height + t
-        }
-        px`};
+  ${({selectBounds:e,dropdownGap:t,dropdownPosition:r})=>"top"===r?`bottom: ${e.height+t}px`:`top: ${e.height+t}px`};
 
   ${({selectBounds:e,dropdownGap:t,dropdownPosition:r,portal:a,dropMinDownWidth:n,isRtl:i})=>a?`
         position: fixed;
-        $ {
-          "bottom" === r ? `top: ${e.bottom+t-9}px;` : `bottom: ${(0,c.O6)().innerHeight-e.top+t}px;`
-        }
-        left: $ {
-          p(!0, i, n, e)
-        }
-        px;
+        ${"bottom"===r?`top: ${e.bottom+t-9}px;`:`bottom: ${(0,c.O6)().innerHeight-e.top+t}px;`}
+        left: ${p(!0,i,n,e)}px;
         `:`
-        left: $ {
-          p(!1, i, n, e)
-        }
-        px;
+        left: ${p(!1,i,n,e)}px;
         `};
   border: 0;
   width: ${({selectBounds:e})=>e.width}px;
@@ -72512,15 +72496,11 @@ opacity: 1;
           l = i.A.div`
   text-align: center;
   ${({dropdownOpen:e,rotate:t})=>e?`
-        pointer - events: all;
-        $ {
-          t ? "transform: rotate(0deg);margin: 0px 0 4px 5px;" : ""
-        }
+        pointer-events: all;
+        ${t?"transform: rotate(0deg);margin: 0px 0 4px 5px;":""}
         `:`
-        pointer - events: none;
-        $ {
-          t ? "margin: 0 0 0 5px;transform: rotate(180deg);" : ""
-        }
+        pointer-events: none;
+        ${t?"margin: 0 0 0 5px;transform: rotate(180deg);":""}
         `};
   cursor: pointer;
     display: flex;
@@ -96479,22 +96459,7 @@ ${t}
             if (a.test(i)) {
               var n;
               let e, o, s;
-              throw new r.A(`Invalid URL ${JSON.stringify((s=(-1===(o=(e=i.replace(/^(https?:\/{0,2})[^/?#]*@/i,`
-                $1$ {
-                  r.X
-                }
-                @`)).indexOf("#"))?e:e.slice(0,o)).replace(/([?&][^=&#]*=)[^&#]*/g,`
-                $1$ {
-                  r.X
-                }
-                `),-1===o?s:`
-                $ {
-                  s
-                }
-                #$ {
-                  !(n = e.slice(o + 1)) ? n: n.replace(/(^|&)([^=&]*=)?[^&]+/g, (e, t, n = "") => `${t}${n}${r.X}`)
-                }
-                `))}: missing "//" after protocol`, r.A.ERR_INVALID_URL, t)
+              throw new r.A(`Invalid URL ${JSON.stringify((s=(-1===(o=(e=i.replace(/^(https?:\/{0,2})[^/?#]*@/i,`$1${r.X}@`)).indexOf("#"))?e:e.slice(0,o)).replace(/([?&][^=&#]*=)[^&#]*/g,`$1${r.X}`),-1===o?s:`${s}#${!(n=e.slice(o+1))?n:n.replace(/(^|&)([^=&]*=)?[^&]+/g,(e,t,n="")=>`${t}${n}${r.X}`)}`))}: missing "//" after protocol`, r.A.ERR_INVALID_URL, t)
             }
           }
         }
