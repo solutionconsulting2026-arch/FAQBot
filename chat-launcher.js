@@ -5,7 +5,7 @@
  *   <script src="chat-launcher.js" data-bot-script="FAQBot.js" data-open="click"></script>
  *
  *   data-bot-script  Bot bundle to load (default "FAQBot.js").
- *   data-react-src   Local React 19 bundle (default "assets/vendor/react-19.2.4.min.js"; jsDelivr is the fallback).
+ *   data-react-src   Local React 19 bundle (default "react-19.2.4.min.js"; jsDelivr is the fallback).
  *   data-open        "click" (default): bot loads, calls its API and opens when the chat icon is clicked.
  *                    "auto": bot loads and opens on page load.
  *
@@ -17,7 +17,7 @@
   var OPEN_MODE = (me && me.getAttribute("data-open")) || "click";
   var REACT_CDN = "https://cdn.jsdelivr.net/npm/";
   var REACT_VERSION = "19.2.4";
-  var REACT_LOCAL = (me && me.getAttribute("data-react-src")) || "assets/vendor/react-19.2.4.min.js";
+  var REACT_LOCAL = (me && me.getAttribute("data-react-src")) || "react-19.2.4.min.js";
 
   // ---- Fixes for values the bot bundle sets at the top of the file ----
 
