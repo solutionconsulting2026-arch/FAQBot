@@ -15,244 +15,153 @@
   <link rel="stylesheet" href="FAQBot.css">
 
   <style>
-    /* Site styles are scoped under .xyz so they never affect the chat widget. */
     :root {
-      --blue: #0b5cff;
-      --blue-600: #0848c9;
-      --blue-50: #eef4ff;
-      --navy: #0a1633;
-      --ink: #101828;
-      --muted: #5d6b82;
-      --line: #e6ebf3;
-      --bg: #f7f9fc;
-      --green: #12b76a;
-      --amber: #f5a623;
-      --radius: 18px;
-      --shadow: 0 1px 2px rgba(16,24,40,.04), 0 12px 32px -8px rgba(16,24,40,.12);
+      --blue: #0b5cff; --blue-600: #0848c9; --blue-50: #eef4ff; --navy: #0a1633;
+      --ink: #101828; --muted: #5d6b82; --line: #e6ebf3; --bg: #f7f9fc; --green: #12b76a; --amber: #f5a623;
+      --shadow: 0 1px 2px rgba(16,24,40,.04), 0 12px 32px -8px rgba(16,24,40,.14);
     }
-    html { scroll-behavior: smooth; }
     html, body { margin: 0; background: #fff; }
+
+    /* ---------- Site (scoped under .xyz so it never affects the bot) ---------- */
     .xyz, .xyz *, .xyz *::before, .xyz *::after { box-sizing: border-box; }
     .xyz { font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
     .xyz a { color: inherit; text-decoration: none; }
-    .xyz h1, .xyz h2, .xyz h3, .xyz h4, .xyz p { margin: 0; }
+    .xyz h1, .xyz h2, .xyz h3, .xyz p { margin: 0; }
     .xyz .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
     .xyz .ic { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
     .xyz .btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 12px; font: 600 15px/1 inherit; font-family: inherit; border: 1px solid transparent; cursor: pointer; transition: .2s; white-space: nowrap; }
     .xyz .btn .ic { width: 18px; height: 18px; }
     .xyz .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 8px 20px -6px rgba(11,92,255,.55); }
-    .xyz .btn-primary:hover { background: var(--blue-600); transform: translateY(-1px); }
+    .xyz .btn-primary:hover { background: var(--blue-600); }
     .xyz .btn-light { background: #fff; color: var(--ink); border-color: var(--line); }
     .xyz .btn-light:hover { border-color: #c9d4e6; }
-    .xyz .btn-white { background: #fff; color: var(--blue); }
-    .xyz .btn-outline-w { color: #fff; border-color: rgba(255,255,255,.4); background: transparent; }
-    .xyz .tag { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--blue); background: var(--blue-50); padding: 6px 14px 6px 8px; border-radius: 999px; }
-    .xyz .tag i { font-style: normal; background: var(--blue); color: #fff; border-radius: 999px; padding: 2px 8px; font-size: 11px; }
 
-    /* Header */
-    .xyz header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.85); backdrop-filter: saturate(180%) blur(14px); border-bottom: 1px solid var(--line); }
-    .xyz .nav { height: 72px; display: flex; align-items: center; gap: 40px; }
+    .xyz header { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.9); backdrop-filter: saturate(180%) blur(14px); border-bottom: 1px solid var(--line); }
+    .xyz .nav { height: 68px; display: flex; align-items: center; gap: 40px; }
     .xyz .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; letter-spacing: -.3px; }
     .xyz .logo svg { width: 34px; height: 34px; }
     .xyz .menu { display: flex; gap: 30px; font-size: 15px; font-weight: 500; color: var(--muted); }
     .xyz .menu a:hover { color: var(--ink); }
-    .xyz .nav-right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
-    .xyz .signin { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; padding: 0 12px; }
-    .xyz .signin .ic { width: 18px; height: 18px; }
+    .xyz .nav-right { margin-left: auto; }
+    .xyz .nav-right .btn { height: 42px; padding: 0 18px; font-size: 14px; }
 
     /* Hero */
-    .xyz .hero { position: relative; overflow: hidden; background: radial-gradient(1200px 600px at 85% -10%, #dbe7ff 0%, rgba(219,231,255,0) 60%), radial-gradient(800px 500px at -10% 110%, #e6fff3 0%, rgba(230,255,243,0) 60%), var(--bg); padding: 80px 0 96px; }
-    .xyz .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
-    .xyz .hero h1 { font-size: clamp(38px, 5.2vw, 62px); line-height: 1.06; letter-spacing: -1.6px; font-weight: 800; margin: 22px 0 20px; }
-    .xyz .hero h1 span { background: linear-gradient(90deg, var(--blue), #4f8bff 60%, #12b76a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .xyz .hero { background: radial-gradient(1100px 560px at 88% -10%, #dbe7ff 0%, rgba(219,231,255,0) 60%), radial-gradient(760px 480px at -10% 110%, #e6fff3 0%, rgba(230,255,243,0) 60%), var(--bg); padding: 64px 0 72px; }
+    .xyz .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+    .xyz .tag { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--blue); background: var(--blue-50); padding: 6px 14px 6px 8px; border-radius: 999px; }
+    .xyz .tag i { font-style: normal; background: var(--blue); color: #fff; border-radius: 999px; padding: 2px 8px; font-size: 11px; }
+    .xyz .hero h1 { font-size: clamp(34px, 5vw, 58px); line-height: 1.07; letter-spacing: -1.5px; font-weight: 800; margin: 20px 0 18px; }
+    .xyz .hero h1 span { background: linear-gradient(90deg, var(--blue), #4f8bff 60%, var(--green)); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .xyz .hero .lead { font-size: 18px; color: var(--muted); max-width: 520px; }
-    .xyz .hero .ctas { display: flex; gap: 12px; margin: 34px 0 36px; flex-wrap: wrap; }
-    .xyz .proof { display: flex; align-items: center; gap: 14px; font-size: 14px; color: var(--muted); }
-    .xyz .avatars { display: flex; }
-    .xyz .avatars span { width: 36px; height: 36px; border-radius: 50%; border: 2px solid #fff; margin-left: -10px; display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #fff; }
-    .xyz .avatars span:first-child { margin-left: 0; }
-    .xyz .stars { color: var(--amber); display: flex; gap: 2px; }
-    .xyz .stars .ic { width: 15px; height: 15px; fill: currentColor; stroke: none; }
+    .xyz .ctas { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
 
-    /* Hero visual */
-    .xyz .visual { position: relative; height: 520px; }
-    .xyz .bcard { position: absolute; width: 360px; height: 224px; border-radius: 22px; padding: 26px; color: #fff; box-shadow: 0 30px 60px -20px rgba(10,22,51,.45); }
-    .xyz .bcard.c1 { top: 20px; right: 10px; background: linear-gradient(135deg, #0b5cff 0%, #3d7dff 50%, #7aa7ff 100%); transform: rotate(6deg); }
-    .xyz .bcard.c2 { top: 110px; right: 120px; background: linear-gradient(135deg, #0a1633 0%, #1c2c57 100%); transform: rotate(-6deg); }
+    .xyz .visual { position: relative; height: 420px; }
+    .xyz .bcard { position: absolute; width: 340px; height: 212px; border-radius: 22px; padding: 24px; color: #fff; box-shadow: 0 30px 60px -20px rgba(10,22,51,.45); }
+    .xyz .bcard.c1 { top: 10px; right: 10px; background: linear-gradient(135deg, #0b5cff, #3d7dff 50%, #7aa7ff); transform: rotate(6deg); }
+    .xyz .bcard.c2 { top: 90px; right: 110px; background: linear-gradient(135deg, #0a1633, #1c2c57); transform: rotate(-6deg); }
     .xyz .bcard .row { display: flex; justify-content: space-between; align-items: center; }
-    .xyz .chip { width: 44px; height: 32px; border-radius: 7px; background: linear-gradient(135deg, #f8d77a, #c9972f); position: relative; }
-    .xyz .chip::after { content: ""; position: absolute; inset: 8px 6px; border: 1px solid rgba(0,0,0,.25); border-radius: 3px; }
-    .xyz .bcard .num { font-size: 20px; letter-spacing: 3px; margin: 44px 0 18px; font-weight: 600; }
+    .xyz .chip { width: 44px; height: 32px; border-radius: 7px; background: linear-gradient(135deg, #f8d77a, #c9972f); }
+    .xyz .bcard .num { font-size: 19px; letter-spacing: 3px; margin: 40px 0 16px; font-weight: 600; }
     .xyz .bcard small { display: block; font-size: 10px; opacity: .65; letter-spacing: 1px; text-transform: uppercase; }
     .xyz .bcard b { font-size: 14px; font-weight: 600; }
     .xyz .mc { display: flex; }
     .xyz .mc i { width: 30px; height: 30px; border-radius: 50%; background: #ff5f00; opacity: .9; }
     .xyz .mc i + i { margin-left: -12px; background: #f9a000; }
-    .xyz .float { position: absolute; background: #fff; border-radius: 16px; box-shadow: var(--shadow); padding: 16px 18px; border: 1px solid var(--line); }
-    .xyz .float.f1 { left: 0; bottom: 120px; width: 250px; }
-    .xyz .float.f2 { right: 0; bottom: 20px; width: 280px; }
+    .xyz .float { position: absolute; left: 0; bottom: 10px; width: 260px; background: #fff; border-radius: 16px; box-shadow: var(--shadow); padding: 16px 18px; border: 1px solid var(--line); }
     .xyz .float .lbl { font-size: 12px; color: var(--muted); font-weight: 500; }
     .xyz .float .val { font-size: 26px; font-weight: 800; letter-spacing: -.5px; }
-    .xyz .float .up { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: var(--green); background: #e7f8ef; padding: 2px 8px; border-radius: 999px; }
-    .xyz .float .up .ic { width: 12px; height: 12px; stroke-width: 2.4; }
-    .xyz .bars { display: flex; align-items: end; gap: 6px; height: 46px; margin-top: 10px; }
+    .xyz .up { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: #0e9f5a; background: #e7f8ef; padding: 2px 8px; border-radius: 999px; }
+    .xyz .bars { display: flex; align-items: end; gap: 6px; height: 44px; margin-top: 10px; }
     .xyz .bars i { flex: 1; border-radius: 4px; background: #dbe7ff; }
     .xyz .bars i.on { background: var(--blue); }
-    .xyz .tx { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
-    .xyz .tx + .tx { border-top: 1px solid var(--line); }
-    .xyz .tx .bub { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; }
-    .xyz .tx .bub .ic { width: 18px; height: 18px; }
-    .xyz .tx div { flex: 1; font-size: 13px; font-weight: 600; line-height: 1.3; }
-    .xyz .tx div small { display: block; font-weight: 500; color: var(--muted); font-size: 11px; }
-    .xyz .tx em { font-style: normal; font-size: 13px; font-weight: 700; }
 
-    /* Trust strip */
-    .xyz .strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; }
-    .xyz .strip .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
-    .xyz .stat { padding: 30px 24px; display: flex; align-items: center; gap: 16px; }
-    .xyz .stat + .stat { border-left: 1px solid var(--line); }
-    .xyz .stat .bub { width: 48px; height: 48px; border-radius: 14px; background: var(--blue-50); color: var(--blue); display: grid; place-items: center; }
-    .xyz .stat b { display: block; font-size: 24px; font-weight: 800; letter-spacing: -.5px; line-height: 1.2; }
-    .xyz .stat span { font-size: 13px; color: var(--muted); }
-
-    /* Sections */
-    .xyz section.sec { padding: 104px 0; }
-    .xyz .shead { text-align: center; max-width: 660px; margin: 0 auto 56px; }
-    .xyz .shead .kicker { font-size: 13px; font-weight: 700; color: var(--blue); letter-spacing: 1.4px; text-transform: uppercase; }
-    .xyz .shead h2 { font-size: clamp(28px, 3.4vw, 42px); font-weight: 800; letter-spacing: -1px; line-height: 1.15; margin: 12px 0 14px; }
-    .xyz .shead p { color: var(--muted); font-size: 17px; }
-
-    .xyz .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .xyz .prod { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; transition: .25s; position: relative; }
-    .xyz .prod:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: transparent; }
-    .xyz .prod .bub { width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 22px; }
-    .xyz .prod .bub .ic { width: 26px; height: 26px; }
-    .xyz .prod h3 { font-size: 19px; font-weight: 700; margin-bottom: 8px; }
-    .xyz .prod p { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
-    .xyz .prod .more { display: inline-flex; align-items: center; gap: 6px; color: var(--blue); font-weight: 600; font-size: 14px; }
-    .xyz .prod .more .ic { width: 16px; height: 16px; transition: .2s; }
-    .xyz .prod:hover .more .ic { transform: translateX(3px); }
+    /* Products */
+    .xyz .sec { padding: 64px 0; }
+    .xyz .shead { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 32px; flex-wrap: wrap; }
+    .xyz .shead h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; letter-spacing: -.8px; line-height: 1.2; }
+    .xyz .shead p { color: var(--muted); font-size: 16px; max-width: 420px; }
+    .xyz .products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .xyz .prod { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 24px; transition: .25s; }
+    .xyz .prod:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: transparent; }
+    .xyz .bub { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 16px; }
+    .xyz .prod h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+    .xyz .prod p { color: var(--muted); font-size: 14px; }
+    .xyz .prod .rate { display: block; margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--blue); }
     .xyz .b-blue { background: var(--blue-50); color: var(--blue); }
     .xyz .b-green { background: #e7f8ef; color: #0e9f5a; }
     .xyz .b-amber { background: #fff4e0; color: #c77d06; }
     .xyz .b-violet { background: #f1ecff; color: #6d3ef5; }
-    .xyz .b-rose { background: #ffecef; color: #e0365a; }
-    .xyz .b-teal { background: #e3f8f8; color: #0f9a9a; }
 
-    /* Rates */
-    .xyz .rates { background: var(--bg); }
-    .xyz .rate-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 56px; align-items: center; }
-    .xyz .rate-grid h2 { font-size: clamp(28px, 3.4vw, 42px); font-weight: 800; letter-spacing: -1px; line-height: 1.15; margin: 12px 0 16px; }
-    .xyz .rate-grid .kicker { font-size: 13px; font-weight: 700; color: var(--blue); letter-spacing: 1.4px; text-transform: uppercase; }
-    .xyz .rate-grid > div > p { color: var(--muted); font-size: 17px; margin-bottom: 28px; }
-    .xyz .checks { list-style: none; padding: 0; margin: 0 0 32px; display: grid; gap: 12px; }
-    .xyz .checks li { display: flex; gap: 12px; align-items: center; font-weight: 500; }
-    .xyz .checks .ic { width: 22px; height: 22px; color: var(--green); }
-    .xyz .table { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
-    .xyz .trow { display: grid; grid-template-columns: 1.6fr 1fr 1fr; align-items: center; padding: 20px 28px; }
-    .xyz .trow + .trow { border-top: 1px solid var(--line); }
-    .xyz .trow.th { background: #fafbfd; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; padding: 14px 28px; }
-    .xyz .trow .name { display: flex; align-items: center; gap: 14px; font-weight: 600; }
-    .xyz .trow .name .bub { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; }
-    .xyz .trow .name small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; }
-    .xyz .trow .apy { font-size: 22px; font-weight: 800; color: var(--blue); letter-spacing: -.5px; }
-    .xyz .trow .min { color: var(--muted); font-size: 14px; }
-    .xyz .badge { display: inline-block; margin-left: 8px; font-size: 10px; font-weight: 700; background: #e7f8ef; color: #0e9f5a; padding: 2px 8px; border-radius: 999px; vertical-align: middle; }
+    .xyz footer { border-top: 1px solid var(--line); padding: 24px 0; font-size: 13px; color: var(--muted); }
+    .xyz footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 
-    /* App section */
-    .xyz .app { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
-    .xyz .phone { width: 300px; height: 600px; margin: 0 auto; border-radius: 44px; background: var(--navy); padding: 12px; box-shadow: 0 40px 80px -30px rgba(10,22,51,.5); position: relative; }
-    .xyz .screen { width: 100%; height: 100%; border-radius: 34px; background: #f4f7fd; overflow: hidden; position: relative; }
-    .xyz .notch { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 96px; height: 26px; border-radius: 20px; background: var(--navy); z-index: 2; }
-    .xyz .scr-top { background: linear-gradient(160deg, #0b5cff, #4f8bff); color: #fff; padding: 56px 20px 70px; }
-    .xyz .scr-top small { opacity: .8; font-size: 12px; }
-    .xyz .scr-top b { display: block; font-size: 30px; font-weight: 800; letter-spacing: -.5px; }
-    .xyz .scr-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: -44px 14px 0; background: #fff; border-radius: 18px; padding: 16px 8px; box-shadow: var(--shadow); position: relative; }
-    .xyz .scr-actions div { text-align: center; font-size: 10px; font-weight: 600; color: var(--muted); }
-    .xyz .scr-actions .bub { width: 38px; height: 38px; border-radius: 12px; margin: 0 auto 6px; display: grid; place-items: center; }
-    .xyz .scr-actions .ic { width: 18px; height: 18px; }
-    .xyz .scr-list { margin: 16px 14px; background: #fff; border-radius: 18px; padding: 8px 14px; }
-    .xyz .feat { display: grid; gap: 22px; margin-top: 32px; }
-    .xyz .feat > div { display: flex; gap: 16px; align-items: flex-start; }
-    .xyz .feat .bub { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; flex: none; }
-    .xyz .feat h4 { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
-    .xyz .feat p { color: var(--muted); font-size: 15px; }
-    .xyz .stores { display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
-    .xyz .store { display: inline-flex; align-items: center; gap: 10px; background: var(--ink); color: #fff; border-radius: 12px; padding: 10px 18px; }
-    .xyz .store svg { width: 24px; height: 24px; fill: #fff; }
-    .xyz .store small { display: block; font-size: 10px; opacity: .75; line-height: 1.2; }
-    .xyz .store b { font-size: 15px; line-height: 1.2; }
-
-    /* Testimonials */
-    .xyz .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .xyz .quote { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; display: flex; flex-direction: column; gap: 18px; }
-    .xyz .quote p { font-size: 16px; color: #2b3445; flex: 1; }
-    .xyz .who { display: flex; align-items: center; gap: 12px; }
-    .xyz .who span { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; }
-    .xyz .who b { display: block; font-size: 15px; }
-    .xyz .who small { color: var(--muted); font-size: 13px; }
-
-    /* Security band */
-    .xyz .secure { background: var(--navy); color: #fff; border-radius: 28px; padding: 64px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; position: relative; overflow: hidden; }
-    .xyz .secure::before { content: ""; position: absolute; width: 520px; height: 520px; right: -160px; top: -200px; border-radius: 50%; background: radial-gradient(circle, rgba(11,92,255,.55), rgba(11,92,255,0) 70%); }
-    .xyz .secure h2 { font-size: clamp(26px, 3vw, 38px); font-weight: 800; letter-spacing: -.8px; line-height: 1.2; margin: 14px 0; position: relative; }
-    .xyz .secure p { color: #b6c2dc; font-size: 16px; position: relative; }
-    .xyz .secure .kicker { color: #7fa8ff; font-size: 13px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; position: relative; }
-    .xyz .sgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; position: relative; }
-    .xyz .sitem { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 20px; }
-    .xyz .sitem .ic { color: #7fa8ff; width: 26px; height: 26px; margin-bottom: 12px; }
-    .xyz .sitem b { display: block; font-size: 15px; margin-bottom: 4px; }
-    .xyz .sitem span { font-size: 13px; color: #9fb0cf; }
-
-    /* CTA */
-    .xyz .cta { background: linear-gradient(120deg, #0b5cff, #3f7fff 60%, #12b76a); color: #fff; border-radius: 28px; padding: 64px; display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; }
-    .xyz .cta h2 { font-size: clamp(26px, 3vw, 38px); font-weight: 800; letter-spacing: -.8px; margin-bottom: 8px; }
-    .xyz .cta p { opacity: .9; font-size: 17px; }
-    .xyz .cta .btns { display: flex; gap: 12px; flex-wrap: wrap; }
-
-    /* Footer */
-    .xyz footer { background: #fff; border-top: 1px solid var(--line); padding: 72px 0 32px; margin-top: 104px; }
-    .xyz .fgrid { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 40px; }
-    .xyz .fgrid p { color: var(--muted); font-size: 14px; margin: 16px 0 20px; max-width: 280px; }
-    .xyz .fgrid h5 { font-size: 14px; font-weight: 700; margin: 0 0 16px; }
-    .xyz .fgrid ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 14px; color: var(--muted); }
-    .xyz .fgrid ul a:hover { color: var(--ink); }
-    .xyz .social { display: flex; gap: 10px; }
-    .xyz .social a { width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line); display: grid; place-items: center; color: var(--muted); }
-    .xyz .social a:hover { color: var(--blue); border-color: var(--blue); }
-    .xyz .social .ic { width: 18px; height: 18px; }
-    .xyz .legal { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--muted); }
-
-    @media (max-width: 1080px) {
+    @media (max-width: 1000px) {
       .xyz .menu { display: none; }
-      .xyz .hero .wrap, .xyz .rate-grid, .xyz .app, .xyz .secure { grid-template-columns: 1fr; }
-      .xyz .visual { height: 480px; max-width: 520px; margin: 0 auto; width: 100%; }
-      .xyz .products, .xyz .quotes { grid-template-columns: 1fr 1fr; }
-      .xyz .strip .wrap { grid-template-columns: 1fr 1fr; }
-      .xyz .stat:nth-child(3) { border-left: 0; }
-      .xyz .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
-      .xyz .fgrid { grid-template-columns: 1fr 1fr 1fr; }
-      .xyz .fgrid > div:first-child { grid-column: 1 / -1; }
+      .xyz .hero .wrap { grid-template-columns: 1fr; }
+      .xyz .products { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 640px) {
       .xyz .wrap { padding: 0 16px; }
-      .xyz .signin { display: none; }
-      .xyz .hero { padding: 48px 0 64px; }
-      .xyz .visual { height: 420px; }
-      .xyz .bcard { width: 280px; height: 176px; padding: 18px; }
-      .xyz .bcard .num { font-size: 15px; margin: 30px 0 12px; }
-      .xyz .bcard.c2 { right: 60px; top: 90px; }
-      .xyz .float.f1 { width: 200px; bottom: 110px; }
-      .xyz .float.f2 { width: 240px; }
-      .xyz .products, .xyz .quotes, .xyz .strip .wrap, .xyz .sgrid { grid-template-columns: 1fr; }
-      .xyz .stat + .stat { border-left: 0; border-top: 1px solid var(--line); }
-      .xyz section.sec { padding: 72px 0; }
-      .xyz .trow { grid-template-columns: 1.4fr 1fr; padding: 16px; }
-      .xyz .trow .min { display: none; }
-      .xyz .secure, .xyz .cta { padding: 36px 24px; border-radius: 20px; }
-      .xyz .fgrid { grid-template-columns: 1fr 1fr; }
-      .xyz footer { margin-top: 72px; }
+      .xyz .nav { height: 60px; }
+      .xyz .hero { padding: 40px 0 44px; }
+      .xyz .visual { display: none; }
+      .xyz .hero .lead { font-size: 16px; }
+      .xyz .ctas .btn { flex: 1; justify-content: center; }
+      .xyz .sec { padding: 44px 0; }
+      .xyz .products { gap: 12px; }
+      .xyz .prod { padding: 18px; border-radius: 14px; }
+      .xyz .prod p { display: none; }
+      .xyz .bub { width: 42px; height: 42px; margin-bottom: 12px; }
+      .xyz .prod .rate { margin-top: 6px; }
     }
+
+    /* ---------- Chat window: floating panel bottom-right (full screen on phones) ---------- */
+    #chatwidget {
+      position: fixed !important; right: 0; bottom: 0; z-index: 2147482000;
+      height: auto !important; padding: 20px !important; display: flex !important;
+      justify-content: flex-end; align-items: flex-end; pointer-events: none;
+    }
+    #chatwidget > * { pointer-events: auto; }
+    #chatwidget .chatContainer {
+      width: 380px !important; max-width: calc(100vw - 40px) !important;
+      height: min(620px, calc(100vh - 40px)) !important;
+      border-radius: 20px !important; box-shadow: 0 24px 60px -12px rgba(16,24,40,.35) !important;
+    }
+    #chatwidget .chat-wrapper { width: 100%; height: 100% !important; max-height: 100% !important; }
+    #chatwidget .chat-body { flex: 1 1 auto; min-height: 0; height: auto !important; }
+    #chatwidget .chat-header, #chatwidget .chat-footer { flex: none; }
+    @media (max-width: 640px) {
+      #chatwidget { padding: 0 !important; }
+      #chatwidget .chatContainer { width: 100vw !important; max-width: 100vw !important; height: 100vh !important; height: 100dvh !important; border-radius: 0 !important; }
+    }
+
+    /* ---------- Chat launcher (fixed, always visible) ---------- */
+    .bot-launcher, #chatwidget .chatIcon {
+      position: fixed !important; right: 20px !important; bottom: 20px !important; z-index: 2147483000 !important;
+      width: 60px !important; height: 60px !important; min-width: 60px !important; border-radius: 50% !important; border: 0 !important;
+      background: #0b5cff !important; box-shadow: 0 10px 28px -6px rgba(11,92,255,.6) !important;
+      display: flex !important; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+      transition: transform .2s;
+    }
+    #chatwidget .chatIcon.dn { display: none !important; }
+    .bot-launcher:hover, #chatwidget .chatIcon:hover { transform: scale(1.06); }
+    .bot-launcher svg { width: 28px; height: 28px; }
+    #chatwidget .chat-icon-size { min-width: 28px !important; max-width: 28px !important; height: 28px; display: flex; }
+    #chatwidget .chat-icon-size img { width: 28px; height: 28px; }
+    .bot-launcher[hidden] { display: none !important; }
+    /* Spinner ring while the bot is connecting */
+    .bot-launcher.loading::after, #chatwidget.pending .chatIcon::after {
+      content: ""; position: absolute; inset: -5px; border-radius: 50%;
+      border: 3px solid rgba(11,92,255,.2); border-top-color: #0b5cff; animation: botspin .8s linear infinite;
+    }
+    @keyframes botspin { to { transform: rotate(360deg); } }
+    .bot-toast {
+      position: fixed; right: 20px; bottom: 92px; z-index: 2147483000; max-width: 280px;
+      background: #101828; color: #fff; font: 500 14px/1.45 "Plus Jakarta Sans", system-ui, sans-serif;
+      padding: 12px 16px; border-radius: 12px; box-shadow: 0 12px 32px -8px rgba(16,24,40,.4);
+      opacity: 0; transform: translateY(8px); transition: .25s; pointer-events: none;
+    }
+    .bot-toast.show { opacity: 1; transform: none; }
   </style>
 </head>
 <body>
@@ -260,42 +169,16 @@
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
-      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></symbol>
       <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></symbol>
-      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M1 21a8 8 0 0 1 16 0M17 4a4 4 0 0 1 0 8M23 21a8 8 0 0 0-5-7.4"/></symbol>
       <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></symbol>
-      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
-      <symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></symbol>
-      <symbol id="i-piggy" viewBox="0 0 24 24"><path d="M19 9c1 .7 2 2 2 3.5 0 0 1 0 1 1v2c0 .6-1 1-1 1-.6 1.2-1.6 2.2-3 2.8V21h-3v-1.2a9 9 0 0 1-4 0V21H8v-1.8C5.6 18 4 15.7 4 13c0-3.9 3.6-7 8-7 1.2 0 2.3.2 3.3.6L18 5v4z"/><circle cx="16" cy="11.5" r=".6"/></symbol>
+      <symbol id="i-piggy" viewBox="0 0 24 24"><path d="M19 9c1 .7 2 2 2 3.5 0 0 1 0 1 1v2c0 .6-1 1-1 1-.6 1.2-1.6 2.2-3 2.8V21h-3v-1.2a9 9 0 0 1-4 0V21H8v-1.8C5.6 18 4 15.7 4 13c0-3.9 3.6-7 8-7 1.2 0 2.3.2 3.3.6L18 5v4z"/></symbol>
       <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></symbol>
       <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
-      <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5M3 12h18"/></symbol>
-      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 8v9M19 5v12"/></symbol>
-      <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></symbol>
-      <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol>
-      <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
-      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-      <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></symbol>
-      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
-      <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H6"/></symbol>
-      <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v3M10 2v3M14 2v3"/></symbol>
-      <symbol id="i-salary" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></symbol>
-      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
-      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
-      <symbol id="i-finger" viewBox="0 0 24 24"><path d="M12 11v4M8.5 7.5A5 5 0 0 1 17 11v2a11 11 0 0 1-1 4.5M7 11a5 5 0 0 1 .4-2M7 14.5V11M12 21a14 14 0 0 1-2-7v-3a2 2 0 0 1 4 0v2M4 15v-4a8 8 0 0 1 14-5.3M20 11v1"/></symbol>
-      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
-      <symbol id="i-umbrella" viewBox="0 0 24 24"><path d="M22 12a10 10 0 0 0-20 0zM12 12v7a2 2 0 0 0 4 0"/></symbol>
-      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></symbol>
-      <symbol id="i-in" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></symbol>
-      <symbol id="i-x" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
-      <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5v.01"/></symbol>
-      <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
     </defs>
   </svg>
 
   <div class="xyz">
-    <!-- Header -->
     <header>
       <div class="wrap nav">
         <a class="logo" href="#">
@@ -303,249 +186,84 @@
           XYZ Bank
         </a>
         <nav class="menu">
-          <a href="#products">Personal</a>
-          <a href="#products">Business</a>
-          <a href="#rates">Rates</a>
-          <a href="#app">Digital Banking</a>
-          <a href="#security">Security</a>
+          <a href="#products">Accounts</a>
+          <a href="#products">Cards</a>
+          <a href="#products">Loans</a>
+          <a href="#products">Savings</a>
         </nav>
-        <div class="nav-right">
-          <a class="signin" href="#"><svg class="ic"><use href="#i-user"/></svg>Sign in</a>
-          <a class="btn btn-primary" href="#">Open an account</a>
-        </div>
+        <div class="nav-right"><a class="btn btn-primary" href="#">Open an account</a></div>
       </div>
     </header>
 
-    <!-- Hero -->
     <section class="hero">
       <div class="wrap">
         <div>
           <span class="tag"><i>New</i> Earn up to 5.35% APY on certificates</span>
           <h1>Banking that <span>works as hard</span> as you do</h1>
-          <p class="lead">Smart accounts, competitive rates and 24/7 support, all in one secure place. Open an account in minutes, entirely online.</p>
+          <p class="lead">Smart accounts, competitive rates and 24/7 support. Have a question? Our assistant answers instantly.</p>
           <div class="ctas">
-            <a class="btn btn-primary" href="#">Get started <svg class="ic"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn-light" href="#rates">Compare rates</a>
-          </div>
-          <div class="proof">
-            <div class="avatars">
-              <span style="background:#0b5cff">AK</span><span style="background:#12b76a">RS</span><span style="background:#f5a623">MP</span><span style="background:#6d3ef5">JL</span>
-            </div>
-            <div>
-              <div class="stars"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></div>
-              Rated 4.9 by 2M+ members
-            </div>
+            <a class="btn btn-primary" href="#products">Explore products <svg class="ic"><use href="#i-arrow"/></svg></a>
+            <button class="btn btn-light" type="button" data-open-chat><svg class="ic"><use href="#i-chat"/></svg> Chat with us</button>
           </div>
         </div>
-
         <div class="visual" aria-hidden="true">
           <div class="bcard c1">
-            <div class="row"><b>XYZ Platinum</b><svg class="ic" style="color:#fff"><use href="#i-finger"/></svg></div>
+            <div class="row"><b>XYZ Platinum</b><div class="mc"><i></i><i></i></div></div>
             <div class="num">4532 •••• •••• 2048</div>
-            <div class="row"><div><small>Card holder</small><b>Alex Morgan</b></div><div class="mc"><i></i><i></i></div></div>
+            <div><small>Card holder</small><b>Alex Morgan</b></div>
           </div>
           <div class="bcard c2">
             <div class="row"><div class="chip"></div><b>XYZ Bank</b></div>
             <div class="num">5281 •••• •••• 7731</div>
             <div class="row"><div><small>Valid thru</small><b>09 / 29</b></div><div class="mc"><i></i><i></i></div></div>
           </div>
-          <div class="float f1">
+          <div class="float">
             <div class="lbl">Savings balance</div>
             <div class="val">$48,250.00</div>
-            <span class="up"><svg class="ic"><use href="#i-trend"/></svg> +5.35% APY</span>
+            <span class="up">+5.35% APY</span>
             <div class="bars"><i style="height:30%"></i><i style="height:45%"></i><i style="height:38%"></i><i style="height:60%"></i><i style="height:52%"></i><i style="height:74%"></i><i class="on" style="height:100%"></i></div>
-          </div>
-          <div class="float f2">
-            <div class="lbl" style="margin-bottom:4px">Recent activity</div>
-            <div class="tx"><span class="bub b-green"><svg class="ic"><use href="#i-salary"/></svg></span><div>Salary credit<small>Today, 9:12 AM</small></div><em style="color:#0e9f5a">+$6,400</em></div>
-            <div class="tx"><span class="bub b-amber"><svg class="ic"><use href="#i-cart"/></svg></span><div>Grocery store<small>Yesterday</small></div><em>-$84.20</em></div>
-            <div class="tx"><span class="bub b-violet"><svg class="ic"><use href="#i-coffee"/></svg></span><div>Coffee house<small>Yesterday</small></div><em>-$5.40</em></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Trust strip -->
-    <div class="strip">
-      <div class="wrap">
-        <div class="stat"><span class="bub"><svg class="ic"><use href="#i-users"/></svg></span><div><b>2M+</b><span>Members nationwide</span></div></div>
-        <div class="stat"><span class="bub"><svg class="ic"><use href="#i-bank"/></svg></span><div><b>$38B</b><span>Assets under care</span></div></div>
-        <div class="stat"><span class="bub"><svg class="ic"><use href="#i-shield"/></svg></span><div><b>FDIC</b><span>Insured up to $250K</span></div></div>
-        <div class="stat"><span class="bub"><svg class="ic"><use href="#i-headset"/></svg></span><div><b>24/7</b><span>Live chat support</span></div></div>
-      </div>
-    </div>
-
-    <!-- Products -->
     <section class="sec" id="products">
       <div class="wrap">
         <div class="shead">
-          <span class="kicker">Products</span>
-          <h2>Everything you need to manage your money</h2>
-          <p>From everyday spending to long-term goals, choose the products that fit your life.</p>
+          <h2>Everything you need, in one place</h2>
+          <p>From everyday spending to long-term goals.</p>
         </div>
         <div class="products">
-          <a class="prod" href="#"><span class="bub b-blue"><svg class="ic"><use href="#i-bank"/></svg></span><h3>Checking accounts</h3><p>No monthly fees, early direct deposit and free access to 55,000 ATMs.</p><span class="more">Explore checking <svg class="ic"><use href="#i-arrow"/></svg></span></a>
-          <a class="prod" href="#"><span class="bub b-green"><svg class="ic"><use href="#i-piggy"/></svg></span><h3>Savings &amp; certificates</h3><p>Grow your money faster with high-yield savings and fixed-term certificates.</p><span class="more">Start saving <svg class="ic"><use href="#i-arrow"/></svg></span></a>
-          <a class="prod" href="#"><span class="bub b-violet"><svg class="ic"><use href="#i-card"/></svg></span><h3>Credit cards</h3><p>Earn up to 3% cash back with real-time controls and zero fraud liability.</p><span class="more">Compare cards <svg class="ic"><use href="#i-arrow"/></svg></span></a>
-          <a class="prod" href="#"><span class="bub b-amber"><svg class="ic"><use href="#i-home"/></svg></span><h3>Home loans</h3><p>Competitive mortgage rates with fast pre-approval and dedicated advisors.</p><span class="more">Check your rate <svg class="ic"><use href="#i-arrow"/></svg></span></a>
-          <a class="prod" href="#"><span class="bub b-rose"><svg class="ic"><use href="#i-car"/></svg></span><h3>Auto &amp; personal loans</h3><p>Flexible terms, quick decisions and funds as soon as the next business day.</p><span class="more">Apply now <svg class="ic"><use href="#i-arrow"/></svg></span></a>
-          <a class="prod" href="#"><span class="bub b-teal"><svg class="ic"><use href="#i-chart"/></svg></span><h3>Wealth &amp; investing</h3><p>Goal-based portfolios and expert guidance to plan for what matters.</p><span class="more">Start investing <svg class="ic"><use href="#i-arrow"/></svg></span></a>
+          <a class="prod" href="#"><span class="bub b-blue"><svg class="ic"><use href="#i-bank"/></svg></span><h3>Checking</h3><p>No monthly fees and free access to 55,000 ATMs.</p><span class="rate">$0 monthly fee</span></a>
+          <a class="prod" href="#"><span class="bub b-green"><svg class="ic"><use href="#i-piggy"/></svg></span><h3>Savings</h3><p>High-yield savings and fixed-term certificates.</p><span class="rate">Up to 5.35% APY</span></a>
+          <a class="prod" href="#"><span class="bub b-violet"><svg class="ic"><use href="#i-card"/></svg></span><h3>Credit cards</h3><p>Cash back with real-time controls and zero liability.</p><span class="rate">Up to 3% cash back</span></a>
+          <a class="prod" href="#"><span class="bub b-amber"><svg class="ic"><use href="#i-home"/></svg></span><h3>Loans</h3><p>Home, auto and personal loans with fast decisions.</p><span class="rate">From 6.49% APR</span></a>
         </div>
       </div>
     </section>
 
-    <!-- Rates -->
-    <section class="sec rates" id="rates">
-      <div class="wrap rate-grid">
-        <div>
-          <span class="kicker">Today's rates</span>
-          <h2>Put your savings to work</h2>
-          <p>Lock in a guaranteed return with our certificates, or keep flexibility with high-yield savings.</p>
-          <ul class="checks">
-            <li><svg class="ic"><use href="#i-check"/></svg>No account opening fees</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Interest compounded daily</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>Federally insured deposits</li>
-          </ul>
-          <a class="btn btn-primary" href="#">Open a certificate <svg class="ic"><use href="#i-arrow"/></svg></a>
-        </div>
-        <div class="table">
-          <div class="trow th"><span>Product</span><span>APY</span><span class="min">Min. deposit</span></div>
-          <div class="trow"><div class="name"><span class="bub b-blue"><svg class="ic"><use href="#i-piggy"/></svg></span><div>High-yield savings<small>Variable rate</small></div></div><span class="apy">4.25%</span><span class="min">$0</span></div>
-          <div class="trow"><div class="name"><span class="bub b-green"><svg class="ic"><use href="#i-lock"/></svg></span><div>12-month certificate<small>Fixed rate</small></div></div><span class="apy">4.90%</span><span class="min">$500</span></div>
-          <div class="trow"><div class="name"><span class="bub b-violet"><svg class="ic"><use href="#i-briefcase"/></svg></span><div>18-month jumbo certificate <span class="badge">BEST</span><small>Fixed rate</small></div></div><span class="apy">5.35%</span><span class="min">$100,000</span></div>
-          <div class="trow"><div class="name"><span class="bub b-amber"><svg class="ic"><use href="#i-bank"/></svg></span><div>Money market<small>Tiered rate</small></div></div><span class="apy">3.80%</span><span class="min">$2,500</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- App -->
-    <section class="sec" id="app">
-      <div class="wrap app">
-        <div class="phone" aria-hidden="true">
-          <div class="screen">
-            <div class="notch"></div>
-            <div class="scr-top"><small>Total balance</small><b>$62,418.30</b><small>Checking •••• 2048</small></div>
-            <div class="scr-actions">
-              <div><span class="bub b-blue"><svg class="ic"><use href="#i-send"/></svg></span>Send</div>
-              <div><span class="bub b-green"><svg class="ic"><use href="#i-plus"/></svg></span>Deposit</div>
-              <div><span class="bub b-violet"><svg class="ic"><use href="#i-qr"/></svg></span>Scan</div>
-              <div><span class="bub b-amber"><svg class="ic"><use href="#i-grid"/></svg></span>More</div>
-            </div>
-            <div class="scr-list">
-              <div class="tx"><span class="bub b-green"><svg class="ic"><use href="#i-salary"/></svg></span><div>Salary credit<small>Today</small></div><em style="color:#0e9f5a">+$6,400</em></div>
-              <div class="tx"><span class="bub b-amber"><svg class="ic"><use href="#i-cart"/></svg></span><div>Grocery store<small>Yesterday</small></div><em>-$84.20</em></div>
-              <div class="tx"><span class="bub b-rose"><svg class="ic"><use href="#i-car"/></svg></span><div>Auto loan EMI<small>Nov 28</small></div><em>-$420.00</em></div>
-              <div class="tx"><span class="bub b-violet"><svg class="ic"><use href="#i-coffee"/></svg></span><div>Coffee house<small>Nov 27</small></div><em>-$5.40</em></div>
-            </div>
-          </div>
-        </div>
-        <div>
-          <div class="shead" style="text-align:left;margin:0">
-            <span class="kicker">Digital banking</span>
-            <h2>Your bank, in your pocket</h2>
-            <p>Manage accounts, move money and get help instantly, wherever you are.</p>
-          </div>
-          <div class="feat">
-            <div><span class="bub b-blue"><svg class="ic"><use href="#i-send"/></svg></span><div><h4>Instant transfers</h4><p>Send money to anyone in seconds, with no fees between members.</p></div></div>
-            <div><span class="bub b-green"><svg class="ic"><use href="#i-bell"/></svg></span><div><h4>Smart alerts</h4><p>Real-time notifications for every transaction and low balance.</p></div></div>
-            <div><span class="bub b-violet"><svg class="ic"><use href="#i-chat"/></svg></span><div><h4>24/7 chat assistant</h4><p>Ask about loans, cards or accounts and get answers instantly.</p></div></div>
-          </div>
-          <div class="stores">
-            <a class="store" href="#"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><div><small>Download on the</small><b>App Store</b></div></a>
-            <a class="store" href="#"><svg viewBox="0 0 24 24"><path d="M3.6 2.2c-.3.3-.4.7-.4 1.2v17.2c0 .5.1.9.4 1.2l9.6-9.8zM16.4 15.3l-3.2-3.3 3.2-3.3 3.9 2.2c1.1.6 1.1 1.6 0 2.2zM15.6 16l-3.2-3.2-9.4 9.5c.4.4 1 .4 1.7.1zM4.7 1.8c-.7-.4-1.3-.4-1.7.1l9.4 9.5L15.6 8z"/></svg><div><small>Get it on</small><b>Google Play</b></div></a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Testimonials -->
-    <section class="sec" style="padding-top:0">
-      <div class="wrap">
-        <div class="shead">
-          <span class="kicker">Member stories</span>
-          <h2>Trusted by people who expect more</h2>
-        </div>
-        <div class="quotes">
-          <div class="quote"><div class="stars"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></div><p>“Opening my account took five minutes and the savings rate is the best I've found. The chat assistant answers everything instantly.”</p><div class="who"><span style="background:#0b5cff">PR</span><div><b>Priya Raman</b><small>Member since 2021</small></div></div></div>
-          <div class="quote"><div class="stars"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></div><p>“Our home loan was approved in days, not weeks. Clear communication at every step and a rate that beat every other offer.”</p><div class="who"><span style="background:#12b76a">DM</span><div><b>Daniel Moore</b><small>Homeowner</small></div></div></div>
-          <div class="quote"><div class="stars"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></div><p>“The app is beautifully simple. Instant transfers, real-time alerts and card controls give me complete peace of mind.”</p><div class="who"><span style="background:#6d3ef5">SL</span><div><b>Sofia Lee</b><small>Small business owner</small></div></div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Security -->
-    <section class="sec" id="security" style="padding-top:0;padding-bottom:0">
-      <div class="wrap">
-        <div class="secure">
-          <div>
-            <span class="kicker">Security first</span>
-            <h2>Your money is protected around the clock</h2>
-            <p>Bank-grade encryption, continuous fraud monitoring and multi-factor authentication keep your accounts safe.</p>
-          </div>
-          <div class="sgrid">
-            <div class="sitem"><svg class="ic"><use href="#i-lock"/></svg><b>256-bit encryption</b><span>End-to-end data protection</span></div>
-            <div class="sitem"><svg class="ic"><use href="#i-finger"/></svg><b>Biometric login</b><span>Face and fingerprint sign-in</span></div>
-            <div class="sitem"><svg class="ic"><use href="#i-eye"/></svg><b>Fraud monitoring</b><span>24/7 activity screening</span></div>
-            <div class="sitem"><svg class="ic"><use href="#i-umbrella"/></svg><b>Zero liability</b><span>On unauthorized charges</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="sec" style="padding-bottom:0">
-      <div class="wrap">
-        <div class="cta">
-          <div>
-            <h2>Ready to bank smarter?</h2>
-            <p>Join 2 million members and open your account in under 5 minutes.</p>
-          </div>
-          <div class="btns">
-            <a class="btn btn-white" href="#">Open an account <svg class="ic"><use href="#i-arrow"/></svg></a>
-            <a class="btn btn-outline-w" href="#">Talk to us</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Footer -->
     <footer>
       <div class="wrap">
-        <div class="fgrid">
-          <div>
-            <a class="logo" href="#">
-              <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#0b5cff"/><path d="M10 11l7 6 7-6M10 23l7-6 7 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              XYZ Bank
-            </a>
-            <p>Modern banking with premium rates, smart tools and support whenever you need it.</p>
-            <div class="social">
-              <a href="#" aria-label="LinkedIn"><svg class="ic"><use href="#i-in"/></svg></a>
-              <a href="#" aria-label="X"><svg class="ic"><use href="#i-x"/></svg></a>
-              <a href="#" aria-label="Instagram"><svg class="ic"><use href="#i-ig"/></svg></a>
-              <a href="#" aria-label="YouTube"><svg class="ic"><use href="#i-yt"/></svg></a>
-            </div>
-          </div>
-          <div><h5>Personal</h5><ul><li><a href="#">Checking</a></li><li><a href="#">Savings</a></li><li><a href="#">Credit cards</a></li><li><a href="#">Loans</a></li></ul></div>
-          <div><h5>Business</h5><ul><li><a href="#">Business checking</a></li><li><a href="#">Merchant services</a></li><li><a href="#">Business loans</a></li><li><a href="#">Payroll</a></li></ul></div>
-          <div><h5>Company</h5><ul><li><a href="#">About us</a></li><li><a href="#">Careers</a></li><li><a href="#">Newsroom</a></li><li><a href="#">Locations</a></li></ul></div>
-          <div><h5>Support</h5><ul><li><a href="#">Help center</a></li><li><a href="#">Contact us</a></li><li><a href="#">Report fraud</a></li><li><a href="#">Accessibility</a></li></ul></div>
-        </div>
-        <div class="legal">
-          <span>&copy; 2026 XYZ Bank. Demo website for illustration only.</span>
-          <span>Privacy &middot; Terms &middot; Cookies &middot; Sitemap</span>
-        </div>
+        <span>&copy; 2026 XYZ Bank. Demo website for illustration only.</span>
+        <span>Privacy &middot; Terms &middot; Accessibility</span>
       </div>
     </footer>
   </div>
 
   <!-- ============ Chat bot integration ============ -->
 
+  <!-- Launcher shown before the bot is loaded -->
+  <button class="bot-launcher" id="botLauncher" type="button" aria-label="Chat with us">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+  </button>
+  <div class="bot-toast" id="botToast" role="status"></div>
+
   <!-- Bot mounts here -->
   <div id="chatwidget"></div>
 
-  <!-- FAQBot.js sets window.BN_DS = '{}' (a string) but later writes properties onto it; keep it an object. -->
   <script>
     (function () {
+      // FAQBot.js sets window.BN_DS = '{}' (a string) but later writes properties onto it; keep it an object.
       var ds = {};
       Object.defineProperty(window, "BN_DS", {
         configurable: true,
@@ -555,19 +273,87 @@
           ds = (v && typeof v === "object") ? v : {};
         }
       });
+
+      // FAQBot.js sets window.WidgetIcon = 'NA' (broken image); use a chat icon instead when no real icon is configured.
+      var DEFAULT_ICON = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>');
+      var icon = DEFAULT_ICON;
+      Object.defineProperty(window, "WidgetIcon", {
+        configurable: true,
+        get: function () { return icon; },
+        set: function (v) { icon = (v && v !== "NA") ? v : DEFAULT_ICON; }
+      });
+
+      // FAQBot.js sets window.Title = 'NA'; show "Live Chat" in the header when no title is configured.
+      var title = "Live Chat";
+      Object.defineProperty(window, "Title", {
+        configurable: true,
+        get: function () { return title; },
+        set: function (v) { title = (v && v !== "NA") ? v : "Live Chat"; }
+      });
+
+      var REACT_CDN = "https://cdn.jsdelivr.net/npm/";
+      var launcher = document.getElementById("botLauncher");
+      var widget = document.getElementById("chatwidget");
+      var toast = document.getElementById("botToast");
+      var started = false, toastTimer;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 5000);
+      }
+      function mod(m) { return m && m.default && !m.createElement && !m.createRoot && !m.createPortal ? m.default : m; }
+      function isOpen() { var i = widget.querySelector(".dn, .chatIcon.dn"); return !!i || (widget.children.length && !widget.querySelector(".chatIcon")); }
+
+      // Load React + FAQBot.js only on first click. Mounting the bot sends its token/configuration
+      // requests and opens the chat window once the configuration is returned.
+      function startBot() {
+        if (started) {
+          var ic = widget.querySelector(".chatIcon");
+          if (ic) ic.click();
+          return;
+        }
+        started = true;
+        launcher.classList.add("loading");
+
+        Promise.all([
+          import(REACT_CDN + "react@19.2.4/+esm"),
+          import(REACT_CDN + "react-dom@19.2.4/+esm"),
+          import(REACT_CDN + "react-dom@19.2.4/client/+esm")
+        ]).then(function (m) {
+          var R = mod(m[0]), D = mod(m[1]), C = mod(m[2]);
+          window.React = R;
+          window.ReactDOM = Object.assign({}, D, C);
+
+          widget.classList.add("pending");
+          var obs = new MutationObserver(function () {
+            if (widget.querySelector(".chatIcon")) launcher.hidden = true;
+            if (isOpen()) { widget.classList.remove("pending"); obs.disconnect(); clearTimeout(failTimer); }
+          });
+          obs.observe(widget, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+
+          var failTimer = setTimeout(function () {
+            if (!isOpen()) {
+              widget.classList.remove("pending");
+              showToast("The chat assistant couldn't connect. Please try again shortly.");
+            }
+          }, 12000);
+
+          var s = document.createElement("script");
+          s.src = "FAQBot.js";
+          s.onerror = function () { launcher.classList.remove("loading"); started = false; showToast("Couldn't load the chat assistant."); };
+          document.body.appendChild(s);
+        }).catch(function () {
+          launcher.classList.remove("loading");
+          started = false;
+          showToast("Couldn't load the chat assistant. Check your connection.");
+        });
+      }
+
+      launcher.addEventListener("click", startBot);
+      document.querySelectorAll("[data-open-chat]").forEach(function (el) { el.addEventListener("click", startBot); });
     })();
   </script>
-
-  <!-- React 19 + ReactDOM, required by FAQBot.js as globals (runs before the deferred bot script) -->
-  <script type="module">
-    import * as React from "https://cdn.jsdelivr.net/npm/react@19.2.4/+esm";
-    import * as ReactDOM from "https://cdn.jsdelivr.net/npm/react-dom@19.2.4/+esm";
-    import * as ReactDOMClient from "https://cdn.jsdelivr.net/npm/react-dom@19.2.4/client/+esm";
-    window.React = React;
-    window.ReactDOM = { ...ReactDOM, ...ReactDOMClient };
-  </script>
-
-  <!-- Chat bot script -->
-  <script src="FAQBot.js" defer></script>
 </body>
 </html>
