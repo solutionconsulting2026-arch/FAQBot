@@ -40,21 +40,60 @@
     .xyz .btn-glass:hover { background: rgba(255,255,255,.16); }
     .xyz .kicker { font-size: 13px; font-weight: 700; color: var(--blue); letter-spacing: 1.4px; text-transform: uppercase; }
 
-    /* Header (transparent over hero) */
-    .xyz header { position: absolute; top: 0; left: 0; right: 0; z-index: 50; }
-    .xyz .nav { height: 84px; display: flex; align-items: center; gap: 48px; color: #fff; }
-    .xyz .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 21px; letter-spacing: -.3px; }
-    .xyz .logo svg { width: 36px; height: 36px; }
-    .xyz .menu { display: flex; gap: 34px; font-size: 15px; font-weight: 500; color: rgba(255,255,255,.75); }
-    .xyz .menu a:hover { color: #fff; }
-    .xyz .nav-right { margin-left: auto; display: flex; align-items: center; gap: 20px; }
-    .xyz .signin { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; }
-    .xyz .signin .ic { width: 18px; height: 18px; }
-    .xyz .nav-right .btn { height: 44px; padding: 0 20px; font-size: 14px; }
+    /* Header: full-width, two-tier bank header */
+    .xyz header { position: sticky; top: 0; z-index: 100; background: #fff; box-shadow: 0 1px 0 var(--line), 0 6px 20px -12px rgba(16,24,40,.18); }
+    .xyz .fluid { padding: 0 40px; }
+    .xyz .util { background: var(--navy); color: #b9c6e4; font-size: 13px; }
+    .xyz .util .fluid { height: 40px; display: flex; align-items: center; justify-content: space-between; }
+    .xyz .segs { display: flex; height: 100%; }
+    .xyz .segs a { display: flex; align-items: center; padding: 0 18px; height: 100%; font-weight: 500; position: relative; }
+    .xyz .segs a:first-child { padding-left: 0; }
+    .xyz .segs a:hover { color: #fff; }
+    .xyz .segs a.on { color: #fff; font-weight: 700; }
+    .xyz .segs a.on::after { content: ""; position: absolute; left: 0; right: 18px; bottom: 0; height: 3px; background: var(--blue); border-radius: 3px 3px 0 0; }
+    .xyz .segs a.on:not(:first-child)::after { left: 18px; }
+    .xyz .utl { display: flex; align-items: center; gap: 26px; }
+    .xyz .utl a { display: inline-flex; align-items: center; gap: 7px; }
+    .xyz .utl a:hover { color: #fff; }
+    .xyz .utl .ic { width: 15px; height: 15px; }
+    .xyz .utl b { color: #fff; font-weight: 700; }
+
+    .xyz .mainbar .fluid { height: 76px; display: flex; align-items: center; gap: 44px; }
+    .xyz .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 22px; letter-spacing: -.3px; color: var(--navy); flex: none; }
+    .xyz .logo svg { width: 38px; height: 38px; }
+    .xyz .menu { display: flex; height: 100%; }
+    .xyz .mi { position: relative; display: flex; align-items: center; height: 100%; }
+    .xyz .mi > a { display: flex; align-items: center; gap: 5px; height: 100%; padding: 0 16px; font-size: 15px; font-weight: 600; color: #344054; position: relative; }
+    .xyz .mi > a .ic { width: 14px; height: 14px; stroke-width: 2.2; color: #98a2b3; transition: .2s; }
+    .xyz .mi:hover > a { color: var(--blue); }
+    .xyz .mi:hover > a .ic { transform: rotate(180deg); color: var(--blue); }
+    .xyz .mi > a::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 0; height: 3px; background: var(--blue); border-radius: 3px 3px 0 0; transform: scaleX(0); transition: .2s; }
+    .xyz .mi:hover > a::after { transform: scaleX(1); }
+    .xyz .drop { position: absolute; top: 100%; left: 0; width: 560px; background: #fff; border: 1px solid var(--line); border-radius: 0 0 18px 18px; box-shadow: 0 24px 48px -16px rgba(16,24,40,.25);
+                 padding: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px; opacity: 0; visibility: hidden; transform: translateY(8px); transition: .2s; }
+    .xyz .mi:hover .drop, .xyz .mi:focus-within .drop { opacity: 1; visibility: visible; transform: none; }
+    .xyz .drop a { display: flex; gap: 12px; padding: 10px; border-radius: 12px; }
+    .xyz .drop a:hover { background: var(--bg); }
+    .xyz .drop .bub { width: 40px; height: 40px; border-radius: 11px; }
+    .xyz .drop .bub .ic { width: 20px; height: 20px; }
+    .xyz .drop b { display: block; font-size: 14px; font-weight: 700; line-height: 1.3; }
+    .xyz .drop span span { display: block; font-size: 12px; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+    .xyz .nav-right { margin-left: auto; display: flex; align-items: center; gap: 12px; flex: none; }
+    .xyz .search { display: flex; align-items: center; gap: 10px; height: 44px; width: 240px; padding: 0 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); color: #98a2b3; font-size: 14px; }
+    .xyz .search .ic { width: 18px; height: 18px; }
+    .xyz .nav-right .btn { height: 44px; padding: 0 20px; font-size: 14px; border-radius: 12px; }
+    .xyz .burger { display: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: #fff; align-items: center; justify-content: center; cursor: pointer; color: var(--ink); }
+    .xyz .mnav { display: none; border-top: 1px solid var(--line); background: #fff; padding: 8px 16px 16px; }
+    .xyz .mnav.open { display: block; }
+    .xyz .mnav a, .xyz .mnav a:visited, .xyz .mnav a:hover { color: var(--ink) !important; }
+    .xyz .segs a, .xyz .utl a { color: inherit !important; }
+    .xyz .segs a.on, .xyz .segs a:hover, .xyz .utl a:hover { color: #fff !important; }
+    .xyz .mnav a { display: flex; align-items: center; justify-content: space-between; padding: 14px 4px; font-weight: 600; border-bottom: 1px solid var(--line); }
+    .xyz .mnav a .ic { width: 16px; height: 16px; color: #98a2b3; }
 
     /* Hero */
     .xyz .hero {
-      position: relative; overflow: hidden; color: #fff; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 120px 0 150px;
+      position: relative; overflow: hidden; color: #fff; min-height: calc(100vh - 116px); min-height: calc(100svh - 116px); display: flex; align-items: center; padding: 72px 0 140px;
       background:
         radial-gradient(900px 600px at 80% 20%, rgba(59,123,255,.55), rgba(59,123,255,0) 65%),
         radial-gradient(700px 500px at 10% 100%, rgba(18,183,106,.22), rgba(18,183,106,0) 60%),
@@ -180,11 +219,20 @@
     .xyz .fgrid ul a:hover { color: #fff; }
     .xyz .legal { border-top: 1px solid rgba(255,255,255,.1); margin-top: 48px; padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; }
 
+    @media (max-width: 1360px) {
+      .xyz .search { width: 44px; padding: 0; justify-content: center; }
+      .xyz .search span { display: none; }
+      .xyz .mi > a { padding: 0 12px; }
+      .xyz .mainbar .fluid { gap: 28px; }
+    }
+    @media (max-width: 1180px) {
+      .xyz .menu, .xyz .util .segs a:nth-child(n+4), .xyz .utl .hide-md { display: none; }
+      .xyz .burger { display: inline-flex; }
+    }
     @media (max-width: 1100px) {
       .xyz .wrap { padding: 0 28px; }
-      .xyz .menu { display: none; }
       .xyz .hero .wrap, .xyz .why-grid { grid-template-columns: 1fr; }
-      .xyz .hero { min-height: 0; padding: 130px 0 140px; }
+      .xyz .hero { min-height: 0; padding: 72px 0 140px; }
       .xyz .visual { height: 480px; max-width: 560px; width: 100%; margin: 0 auto; }
       .xyz .qgrid { grid-template-columns: 1fr 1fr; }
       .xyz .qitem:nth-child(3) { border-left: 0; }
@@ -194,10 +242,16 @@
       .xyz .fgrid > div:first-child { grid-column: 1 / -1; }
     }
     @media (max-width: 640px) {
-      .xyz .wrap { padding: 0 16px; }
-      .xyz .nav { height: 68px; }
-      .xyz .signin { display: none; }
-      .xyz .hero { padding: 104px 0 108px; }
+      .xyz .wrap, .xyz .fluid { padding: 0 16px; }
+      .xyz .util { display: none; }
+      .xyz .mainbar .fluid { height: 64px; gap: 12px; }
+      .xyz .logo { font-size: 19px; }
+      .xyz .logo svg { width: 32px; height: 32px; }
+      .xyz .nav-right { gap: 8px; }
+      .xyz .search { display: none; }
+      .xyz .nav-right .btn { height: 40px; padding: 0 16px; }
+      .xyz .burger { width: 40px; height: 40px; }
+      .xyz .hero { padding: 48px 0 108px; }
       .xyz .hero h1 { letter-spacing: -1px; }
       .xyz .hero .lead { font-size: 16px; }
       .xyz .visual { display: none; }
@@ -299,28 +353,105 @@
       <symbol id="i-salary" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></symbol>
       <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H6"/></symbol>
       <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v3M10 2v3M14 2v3"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-lockkey" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2"/></symbol>
+      <symbol id="i-phonecall" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+      <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15v2M11 11v6M15 8v9M19 5v12"/></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17H3v-5l2-5h14l2 5v5h-2"/><circle cx="7.5" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/><path d="M9.5 17h5M3 12h18"/></symbol>
       <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></symbol>
     </defs>
   </svg>
 
   <div class="xyz">
     <header>
-      <div class="wrap nav">
-        <a class="logo" href="#">
-          <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#0b5cff"/><path d="M10 11l7 6 7-6M10 23l7-6 7 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          XYZ Bank
-        </a>
-        <nav class="menu">
-          <a href="#products">Accounts</a>
-          <a href="#products">Cards</a>
-          <a href="#products">Loans</a>
-          <a href="#rates">Rates</a>
-          <a href="#rates">Why XYZ</a>
-        </nav>
-        <div class="nav-right">
-          <a class="signin" href="#"><svg class="ic"><use href="#i-user"/></svg>Sign in</a>
-          <a class="btn btn-white" href="#">Open an account</a>
+      <!-- Utility bar -->
+      <div class="util">
+        <div class="fluid">
+          <nav class="segs">
+            <a class="on" href="#">Personal</a>
+            <a href="#">Business</a>
+            <a href="#">Wealth</a>
+            <a href="#">NRI</a>
+            <a href="#">Corporate</a>
+            <a href="#">About us</a>
+          </nav>
+          <div class="utl">
+            <a href="#"><svg class="ic"><use href="#i-phonecall"/></svg>Customer care <b>1800 000 0000</b></a>
+            <a class="hide-md" href="#"><svg class="ic"><use href="#i-pin"/></svg>Locate us</a>
+            <a class="hide-md" href="#"><svg class="ic"><use href="#i-globe"/></svg>EN</a>
+          </div>
         </div>
+      </div>
+
+      <!-- Main bar -->
+      <div class="mainbar">
+        <div class="fluid">
+          <a class="logo" href="#">
+            <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#0b5cff"/><path d="M10 11l7 6 7-6M10 23l7-6 7 6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            XYZ Bank
+          </a>
+          <nav class="menu">
+            <div class="mi"><a href="#products">Accounts <svg class="ic"><use href="#i-down"/></svg></a>
+              <div class="drop">
+                <a href="#"><span class="bub b-blue"><svg class="ic"><use href="#i-bank"/></svg></span><span><b>Savings account</b><span>Zero-balance and premium options</span></span></a>
+                <a href="#"><span class="bub b-green"><svg class="ic"><use href="#i-salary"/></svg></span><span><b>Salary account</b><span>Benefits for working professionals</span></span></a>
+                <a href="#"><span class="bub b-violet"><svg class="ic"><use href="#i-briefcase"/></svg></span><span><b>Current account</b><span>For businesses and professionals</span></span></a>
+                <a href="#"><span class="bub b-amber"><svg class="ic"><use href="#i-user"/></svg></span><span><b>Kids &amp; senior citizens</b><span>Accounts for every life stage</span></span></a>
+              </div>
+            </div>
+            <div class="mi"><a href="#rates">Deposits <svg class="ic"><use href="#i-down"/></svg></a>
+              <div class="drop">
+                <a href="#"><span class="bub b-green"><svg class="ic"><use href="#i-lock"/></svg></span><span><b>Fixed deposits</b><span>Guaranteed returns up to 5.35%</span></span></a>
+                <a href="#"><span class="bub b-blue"><svg class="ic"><use href="#i-piggy"/></svg></span><span><b>Recurring deposits</b><span>Save a fixed amount every month</span></span></a>
+                <a href="#"><span class="bub b-violet"><svg class="ic"><use href="#i-file"/></svg></span><span><b>Tax-saver deposits</b><span>Save tax while you save</span></span></a>
+                <a href="#"><span class="bub b-amber"><svg class="ic"><use href="#i-trend"/></svg></span><span><b>Deposit calculator</b><span>Estimate your maturity value</span></span></a>
+              </div>
+            </div>
+            <div class="mi"><a href="#products">Cards <svg class="ic"><use href="#i-down"/></svg></a>
+              <div class="drop">
+                <a href="#"><span class="bub b-violet"><svg class="ic"><use href="#i-card"/></svg></span><span><b>Credit cards</b><span>Rewards, travel and cash back</span></span></a>
+                <a href="#"><span class="bub b-blue"><svg class="ic"><use href="#i-card"/></svg></span><span><b>Debit cards</b><span>Secure everyday spending</span></span></a>
+                <a href="#"><span class="bub b-green"><svg class="ic"><use href="#i-globe"/></svg></span><span><b>Forex cards</b><span>Multi-currency travel card</span></span></a>
+                <a href="#"><span class="bub b-amber"><svg class="ic"><use href="#i-shield"/></svg></span><span><b>Card controls</b><span>Block, limits and PIN services</span></span></a>
+              </div>
+            </div>
+            <div class="mi"><a href="#products">Loans <svg class="ic"><use href="#i-down"/></svg></a>
+              <div class="drop">
+                <a href="#"><span class="bub b-amber"><svg class="ic"><use href="#i-home"/></svg></span><span><b>Home loan</b><span>Attractive rates, quick approval</span></span></a>
+                <a href="#"><span class="bub b-blue"><svg class="ic"><use href="#i-user"/></svg></span><span><b>Personal loan</b><span>Instant funds, minimal paperwork</span></span></a>
+                <a href="#"><span class="bub b-rose"><svg class="ic"><use href="#i-car"/></svg></span><span><b>Car loan</b><span>Up to 100% on-road funding</span></span></a>
+                <a href="#"><span class="bub b-green"><svg class="ic"><use href="#i-briefcase"/></svg></span><span><b>Business loan</b><span>Working capital and growth</span></span></a>
+              </div>
+            </div>
+            <div class="mi"><a href="#rates">Investments <svg class="ic"><use href="#i-down"/></svg></a>
+              <div class="drop">
+                <a href="#"><span class="bub b-blue"><svg class="ic"><use href="#i-trend"/></svg></span><span><b>Mutual funds</b><span>Goal-based investing</span></span></a>
+                <a href="#"><span class="bub b-green"><svg class="ic"><use href="#i-chart"/></svg></span><span><b>Demat &amp; trading</b><span>Invest in stocks and bonds</span></span></a>
+                <a href="#"><span class="bub b-amber"><svg class="ic"><use href="#i-lock"/></svg></span><span><b>Retirement plans</b><span>Plan for the long term</span></span></a>
+                <a href="#"><span class="bub b-violet"><svg class="ic"><use href="#i-shield"/></svg></span><span><b>Insurance</b><span>Life, health and general cover</span></span></a>
+              </div>
+            </div>
+            <div class="mi"><a href="#">Offers</a></div>
+          </nav>
+          <div class="nav-right">
+            <div class="search"><svg class="ic"><use href="#i-search"/></svg><span>Search products, help…</span></div>
+            <a class="btn btn-primary" href="#"><svg class="ic"><use href="#i-lockkey"/></svg> Login</a>
+            <button class="burger" type="button" aria-label="Menu" data-burger><svg class="ic"><use href="#i-menu"/></svg></button>
+          </div>
+        </div>
+        <nav class="mnav" id="mnav">
+          <a href="#products">Accounts <svg class="ic"><use href="#i-chev"/></svg></a>
+          <a href="#rates">Deposits <svg class="ic"><use href="#i-chev"/></svg></a>
+          <a href="#products">Cards <svg class="ic"><use href="#i-chev"/></svg></a>
+          <a href="#products">Loans <svg class="ic"><use href="#i-chev"/></svg></a>
+          <a href="#rates">Investments <svg class="ic"><use href="#i-chev"/></svg></a>
+          <a href="#">Offers <svg class="ic"><use href="#i-chev"/></svg></a>
+          <a href="#">Customer care: 1800 000 0000 <svg class="ic"><use href="#i-phonecall"/></svg></a>
+        </nav>
       </div>
     </header>
 
@@ -561,6 +692,11 @@
           showToast("Couldn't load the chat assistant. Check your connection.");
         });
       }
+
+      // Mobile menu toggle
+      var burger = document.querySelector("[data-burger]"), mnav = document.getElementById("mnav");
+      if (burger) burger.addEventListener("click", function () { mnav.classList.toggle("open"); });
+      mnav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { mnav.classList.remove("open"); }); });
 
       launcher.addEventListener("click", startBot);
       document.querySelectorAll("[data-open-chat]").forEach(function (el) { el.addEventListener("click", startBot); });
