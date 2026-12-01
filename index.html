@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FAQ Bot</title>
+  <link rel="stylesheet" href="FAQBot.css">
+  <style>
+    html, body { margin: 0; min-height: 100vh; background: #f7f8fa; font-family: Poppins, system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <!-- Mount point required by FAQBot.js -->
+  <div id="chatwidget"></div>
+
+  <!-- FAQBot.js sets window.BN_DS = '{}' (a string) but later writes properties onto it; coerce it to an object. -->
+  <script>
+    (function () {
+      var ds = {};
+      Object.defineProperty(window, "BN_DS", {
+        configurable: true,
+        get: function () { return ds; },
+        set: function (v) {
+          if (typeof v === "string") { try { v = JSON.parse(v); } catch (e) { v = {}; } }
+          ds = (v && typeof v === "object") ? v : {};
+        }
+      });
+    })();
+  </script>
+
+  <!-- FAQBot.js expects React 19 and ReactDOM as globals; React 19 ships no UMD build, so expose ESM builds on window, then load the bundle. -->
+  <script type="module">
+    import * as React from "https://cdn.jsdelivr.net/npm/react@19.2.4/+esm";
+    import * as ReactDOM from "https://cdn.jsdelivr.net/npm/react-dom@19.2.4/+esm";
+    import * as ReactDOMClient from "https://cdn.jsdelivr.net/npm/react-dom@19.2.4/client/+esm";
+
+    window.React = React;
+    window.ReactDOM = { ...ReactDOM, ...ReactDOMClient };
+
+    const s = document.createElement("script");
+    s.src = "FAQBot.js";
+    document.body.appendChild(s);
+  </script>
+</body>
+</html>
