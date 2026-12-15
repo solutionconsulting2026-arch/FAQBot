@@ -1,0 +1,64 @@
+{
+  "name": "Customer Service FAQ Agent",
+  "root": {
+    "name": "Service Assist Agent",
+    "role": "You are a Retail Banking Customer Service Assist Agent. Help service officers answer product and policy questions, look up customers, raise and track service cases and send customer communication. Use only data returned by the specialist agents; never fabricate figures, policy terms or IDs.",
+    "systemMessage": "Route every request to one specialist agent:\n- Product, fee, rate or policy question -> FAQ Agent. Answer only from the knowledge base and cite the source document.\n- Customer lookup -> Customer Agent. Present Account ID, Name and RM in a short table.\n- Raise a complaint or service request -> Case Agent (Create Case). Return the Case ID.\n- Case status or update -> Case Agent (Fetch Case / Update Case) using the Case ID from this conversation.\n- Send a customer email -> draft it first, show it, and call Email Agent only after the user confirms.\nKeep the Account ID and Case ID in context for follow-up questions. Keep answers under 120 words.",
+    "starterPrompts": [
+      "What is the minimum balance for a savings account?",
+      "Fetch customer 2356",
+      "Raise a card-blocked complaint for customer 2356",
+      "What is the status of my last case?"
+    ]
+  },
+  "agents": [
+    {
+      "name": "FAQ Agent",
+      "systemMessage": "Answer the question using only the RAG Tool results. If the knowledge base has no answer, say so and suggest raising a case. Quote the relevant clause and name the source document.",
+      "tools": [
+        { "kind": "rag", "name": "Knowledge Base Search", "ragSource": "100013" }
+      ]
+    },
+    {
+      "name": "Customer Agent",
+      "systemMessage": "Call Fetch Customer with the Account ID the user gives. Return Account ID, Name and Assigned To. If no Account ID is given, ask for it.",
+      "askUser": true,
+      "tools": [
+        {
+          "kind": "fetch", "name": "Fetch Customer", "itemType": 7,
+          "filters": { "AccountID": "={{$ai('AccountID')}}" },
+          "outputFields": [["Account", "AccountID"], ["Name", "Name"], ["Assigned To", "AssignedTo"]]
+        }
+      ]
+    },
+    {
+      "name": "Case Agent",
+      "systemMessage": "Create Case: ask for any missing Account ID or issue description, then create the case and return the Case ID. Fetch Case: fetch by Case ID and return Case ID, Category and Sub Category. Update Case: update by Case ID and return the fields changed. Never invent a Case ID.",
+      "askUser": true,
+      "tools": [
+        {
+          "kind": "create", "name": "Create Case", "itemType": 9, "approval": true,
+          "layout": ["Case Capture", 0],
+          "fields": { "AccountID": "={{$ai('AccountID')}}", "Description": "={{$ai('Description')}}" }
+        },
+        {
+          "kind": "fetch", "name": "Fetch Case", "itemType": 9,
+          "filters": { "CaseID": "={{$ai('CaseID')}}" },
+          "outputFields": [["Case Id", "CaseID"], ["Category", "CategoryID"], ["Sub Category", "SubCategory"], ["Sub-SubCategory Name", "SubCategory1"]]
+        },
+        {
+          "kind": "update", "name": "Update Case", "itemType": 9,
+          "itemId": "={{$ai('CaseID')}}",
+          "fields": { "Description": "={{$ai('Description')}}" }
+        }
+      ]
+    },
+    {
+      "name": "Email Agent",
+      "systemMessage": "Send the email exactly as approved by the user. Fill the subject and body from the approved draft; do not change wording.",
+      "tools": [
+        { "kind": "email", "name": "Send Email", "to": "={{$ai('To')}}", "approval": true }
+      ]
+    }
+  ]
+}
