@@ -242,7 +242,7 @@ async function renderMeeting(id) {
       </div>
       <div class="actions">
         <button class="btn" id="copyClaude" ${m.transcript ? "" : "disabled"}>Copy for Claude</button>
-        <button class="btn" id="openClaude" ${s ? "" : "disabled"}>Open in Claude</button>
+        <button class="btn" id="openClaude" ${m.transcript ? "" : "disabled"}>Open in Claude</button>
         <a class="btn" href="/api/meetings/${m.id}/export.md" ${m.transcript ? "" : "hidden"}>Export .md</a>
         <button class="btn" id="reprocess" ${busy ? "disabled" : ""}>Re-run</button>
         <button class="btn danger" id="del">Delete</button>
@@ -263,7 +263,7 @@ async function renderMeeting(id) {
     </div>
     <div class="pane" id="p-ask" hidden>
       <div class="chat" id="chat"></div>
-      <form class="ask" id="askForm"><input id="q" placeholder="${CONFIG.claude ? "e.g. What did we agree on pricing? Draft the follow-up email." : "Set ANTHROPIC_API_KEY on the server to enable"}" ${CONFIG.claude && m.transcript ? "" : "disabled"} /><button class="btn primary">Ask</button></form>
+      <form class="ask" id="askForm"><input id="q" placeholder="${CONFIG.claude ? "e.g. What did we agree on pricing? Draft the follow-up email." : "Needs ANTHROPIC_API_KEY on the server — or use Open in Claude / the connector"}" ${CONFIG.claude && m.transcript ? "" : "disabled"} /><button class="btn primary">Ask</button></form>
     </div>`;
 
   document.querySelectorAll(".tab").forEach((t) => (t.onclick = () => {
@@ -318,9 +318,19 @@ async function renderMeeting(id) {
     $("#copyClaude").textContent = "Copied ✓";
   };
   $("#openClaude").onclick = () => {
-    const brief = [`Meeting: ${m.title} (${new Date(m.createdAt).toDateString()})`, "", s.summary, "",
-      "Action items:", ...s.action_items.map((a) => `- ${a.task}${a.owner ? ` (${a.owner})` : ""}`), "",
-      "Help me follow up on this meeting."].join("\n").slice(0, 6000);
+    const head = `Meeting: ${m.title} (${new Date(m.createdAt).toDateString()})`;
+    let brief;
+    if (s) {
+      brief = [head, "", s.summary, "", "Action items:", ...s.action_items.map((a) => `- ${a.task}${a.owner ? ` (${a.owner})` : ""}`), "",
+        "Help me follow up on this meeting."].join("\n");
+    } else {
+      // No API key on the server: let Claude (your claude.ai plan) write the notes.
+      const lines = m.transcript.segments.map((x) => `[${fmt(x.start)}] ${x.speaker ? `${segText(m, x)}: ` : ""}${x.text}`).join("\n");
+      const budget = 6000;
+      brief = `${head}\n\nWrite crisp meeting notes: summary, decisions, action items (owner, due date), open questions.${
+        lines.length > budget ? " The transcript below is cut short; fetch the full one with the MeetMind connector (get_meeting) if it is connected." : ""
+      }\n\n<transcript>\n${lines.slice(0, budget)}\n</transcript>`;
+    }
     window.open(`https://claude.ai/new?q=${encodeURIComponent(brief)}`, "_blank");
   };
   $("#reprocess").onclick = async () => {
@@ -371,7 +381,10 @@ async function renderMeeting(id) {
 function notesHtml(m) {
   const s = m.summary;
   if (!s) {
-    if (m.transcript && !CONFIG.claude) return `<p class="empty">Set ANTHROPIC_API_KEY on the server to get Claude's notes. The transcript is ready.</p>`;
+    if (m.transcript && !CONFIG.claude) return `<div class="empty"><p><b>Transcript ready.</b> Get the notes from Claude on your own Claude plan — no API key needed:</p>
+      <ul class="clean"><li><b>Open in Claude</b> — starts a chat with this transcript and asks for notes.</li>
+      <li><b>Copy for Claude</b> — copies the full transcript to paste into any Claude chat.</li>
+      <li><b>Connect to Claude</b> (sidebar) — then just ask Claude “summarise my latest meeting”.</li></ul></div>`;
     return `<p class="empty">${m.status === "failed" ? "No notes." : "Notes will appear here when processing finishes."}</p>`;
   }
   const li = (arr) => (arr?.length ? `<ul class="clean">${arr.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="muted">None.</p>`);

@@ -35,7 +35,7 @@ cd meeting-recorder && npm install
 cp .env.example .env
 ```
 
-Set `ANTHROPIC_API_KEY` and `DEEPGRAM_API_KEY` (Deepgram is the default transcription engine; for offline use set `TRANSCRIBE_PROVIDER=whisper-local` + `WHISPER_MODEL`), then:
+Set `DEEPGRAM_API_KEY`, and optionally `ANTHROPIC_API_KEY` (Deepgram is the default transcription engine; for offline use set `TRANSCRIBE_PROVIDER=whisper-local` + `WHISPER_MODEL`), then:
 
 ```bash
 npm start
@@ -73,6 +73,8 @@ claude mcp add --transport http meetmind https://your-host/mcp/<MCP_TOKEN>
 ```
 
 Then ask Claude: *“Summarise my latest meeting and draft the follow-up email.”*
+
+**No Anthropic API key?** Everything still works: notes are written by Claude in your own claude.ai chat, via the connector or the buttons below, on your Claude plan. The API key only adds notes generated on the server automatically and the in-app *Ask Claude* tab.
 
 Other routes into Claude from each meeting page: **Copy for Claude** (full notes + transcript to clipboard) and **Open in Claude** (starts a claude.ai chat with the brief).
 

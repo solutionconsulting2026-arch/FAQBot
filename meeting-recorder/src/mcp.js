@@ -44,7 +44,8 @@ function buildServer() {
     async () => {
       const m = (await meetings.list()).find((x) => x.status === "ready");
       if (!m) return text("No finished meetings yet.");
-      return text(`${meetings.toMarkdown(m)}\n\nLink: ${link(m)}`);
+      const hint = m.summary ? "" : "\n\n(No notes generated yet: write the summary, decisions and action items from the transcript above.)";
+      return text(`${meetings.toMarkdown(m)}\n\nLink: ${link(m)}${hint}`);
     },
   );
 
