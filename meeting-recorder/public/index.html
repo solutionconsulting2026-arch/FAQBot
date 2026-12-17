@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MeetMind — meeting recorder</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="dot"></span>MeetMind</div>
+    <button class="btn primary block" id="newBtn">● New recording</button>
+    <input class="search" id="search" placeholder="Search meetings…" />
+    <nav id="list" class="list"></nav>
+    <div class="side-foot">
+      <button class="link" id="importBtn">Import file / transcript</button>
+      <button class="link" id="connectBtn">Connect to Claude</button>
+    </div>
+  </aside>
+
+  <main id="main"></main>
+
+  <template id="tpl-recorder">
+    <section class="recorder">
+      <h1>Record a meeting</h1>
+      <p class="muted">No bot joins the call. MeetMind captures the meeting tab or screen audio plus your microphone, straight from your browser.</p>
+      <div class="card">
+        <label class="field"><span>Title (optional)</span><input id="recTitle" placeholder="Weekly pipeline review" /></label>
+        <div class="toggles">
+          <label><input type="checkbox" id="optMic" checked /> Include my microphone</label>
+          <label><input type="checkbox" id="optVideo" /> Save video of shared screen</label>
+        </div>
+        <div class="rec-row">
+          <button class="btn rec" id="recBtn"><span class="rec-dot"></span><span id="recLabel">Start recording</span></button>
+          <div class="timer" id="timer">00:00</div>
+          <div class="meter"><div id="meterBar"></div></div>
+        </div>
+        <div class="status" id="recStatus"></div>
+      </div>
+      <ol class="steps">
+        <li><b>Click Start</b> and pick the meeting tab (Meet, Teams, Zoom web) — tick <i>Share tab audio</i>. For desktop apps, pick <i>Entire screen</i> and tick <i>Share system audio</i>.</li>
+        <li><b>Run the meeting</b> as usual. Recording stops automatically when you stop sharing or close the tab.</li>
+        <li><b>Get notes</b>: transcript, summary, decisions and action items from Claude — available in Claude via the MCP connector.</li>
+      </ol>
+      <div class="sys" id="sysInfo"></div>
+    </section>
+  </template>
+
+  <dialog id="dlg"><form method="dialog" class="dlg"><div id="dlgBody"></div><menu><button class="btn">Close</button></menu></form></dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

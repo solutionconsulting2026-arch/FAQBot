@@ -1,0 +1,23 @@
+{
+  "name": "meetmind",
+  "version": "1.0.0",
+  "description": "Bot-free meeting recorder with Claude notes and an MCP connector",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
+    "@aws-sdk/client-s3": "^3.1192.0",
+    "@aws-sdk/lib-storage": "^3.1192.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": ">=20.12"
+  }
+}
