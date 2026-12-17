@@ -62,6 +62,9 @@ const load = wrap(async (req, res, next) => {
 api.get("/config", (_req, res) =>
   res.json({
     transcription: config.transcription.provider,
+    transcriptionReady:
+      (config.transcription.provider === "deepgram" && Boolean(config.transcription.deepgramKey)) ||
+      (config.transcription.provider === "whisper-local" && Boolean(config.transcription.whisperModel)),
     claude: config.claude.enabled,
     model: config.claude.model,
     storage: config.storage.driver,

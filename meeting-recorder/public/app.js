@@ -188,7 +188,7 @@ function renderRecorder() {
     `Claude: ${CONFIG.claude ? CONFIG.model : "off"}`,
     `Storage: ${CONFIG.storage}`,
   ].map((t) => `<span class="pill">${esc(t)}</span>`).join("");
-  if (CONFIG.transcription === "none") setStatus("No transcription provider is configured on the server — recordings will be saved but not transcribed.", true);
+  if (!CONFIG.transcriptionReady) setStatus(CONFIG.transcription === "deepgram" ? "DEEPGRAM_API_KEY is not set on the server — recordings will be saved, and transcribed once you add the key and click Re-run." : "Transcription is not configured on the server — recordings will be saved but not transcribed.", true);
   if (!navigator.mediaDevices?.getDisplayMedia) setStatus("This browser cannot capture meeting audio. Use Chrome or Edge on desktop.", true);
 
   let timer;

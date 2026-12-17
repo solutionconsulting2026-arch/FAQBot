@@ -35,7 +35,7 @@ cd meeting-recorder && npm install
 cp .env.example .env
 ```
 
-Set at least `ANTHROPIC_API_KEY` and a transcription option (`DEEPGRAM_API_KEY`, or `TRANSCRIBE_PROVIDER=whisper-local` + `WHISPER_MODEL`), then:
+Set `ANTHROPIC_API_KEY` and `DEEPGRAM_API_KEY` (Deepgram is the default transcription engine; for offline use set `TRANSCRIBE_PROVIDER=whisper-local` + `WHISPER_MODEL`), then:
 
 ```bash
 npm start
@@ -81,8 +81,8 @@ All settings are in [`.env.example`](.env.example). Key ones:
 | Variable | Purpose |
 |---|---|
 | `ANTHROPIC_API_KEY` | Claude notes + Q&A (`CLAUDE_MODEL`, default `claude-opus-5-5`) |
-| `DEEPGRAM_API_KEY` | Cloud transcription with speaker separation |
-| `TRANSCRIBE_PROVIDER=whisper-local` | Offline transcription via whisper.cpp + ffmpeg (`WHISPER_MODEL`) |
+| `DEEPGRAM_API_KEY` | Default transcription (Deepgram Nova-3, speaker separation, auto language detection) |
+| `TRANSCRIBE_PROVIDER=whisper-local` | Optional offline alternative via whisper.cpp + ffmpeg (`WHISPER_MODEL`) |
 | `STORAGE_DRIVER=s3` + `S3_*` | Store recordings in a cloud bucket |
 | `APP_PASSWORD` | Password-protect the web app |
 | `MCP_TOKEN` | Secret in the Claude connector URL |

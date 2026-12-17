@@ -30,7 +30,7 @@ export const config = {
 
   // Transcription: "deepgram" | "whisper-local" | "none"
   transcription: {
-    provider: env.TRANSCRIBE_PROVIDER || (env.DEEPGRAM_API_KEY ? "deepgram" : "none"),
+    provider: env.TRANSCRIBE_PROVIDER || "deepgram",
     deepgramKey: env.DEEPGRAM_API_KEY || "",
     deepgramModel: env.DEEPGRAM_MODEL || "nova-3",
     language: env.TRANSCRIBE_LANGUAGE || "",

@@ -21,7 +21,7 @@ function run(bin, args) {
 }
 
 async function deepgram(file) {
-  if (!t.deepgramKey) throw new Error("DEEPGRAM_API_KEY is not set");
+  if (!t.deepgramKey) throw new Error("DEEPGRAM_API_KEY is not set. Add it to .env (free key at console.deepgram.com), then click Re-run.");
   const qs = new URLSearchParams({
     model: t.deepgramModel,
     smart_format: "true",
