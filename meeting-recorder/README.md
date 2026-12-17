@@ -43,6 +43,8 @@ npm start
 
 Open http://localhost:3000 in **Chrome or Edge** (desktop).
 
+Behind a corporate HTTP proxy, start with `NODE_USE_ENV_PROXY=1 npm start` (Node 22.21+) so Deepgram and Claude calls use `HTTPS_PROXY`.
+
 Docker:
 
 ```bash
